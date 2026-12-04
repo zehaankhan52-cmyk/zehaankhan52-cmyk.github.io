@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HavenlySpace — Small-Space Home Decor & Organization Ideas</title>
+  <meta name="description" content="Curated small-space home decor, organization hacks, real before-and-after makeovers, interactive room diagnosis quiz, and practical home tools." />
+
+  <!-- Google Fonts: Playfair Display (Editorial) + Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens & Dark Mode -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            alabaster: '#FAF8F5',
+            surface: '#FFFFFF',
+            borderSoft: '#EAE4DC',
+            charcoal: '#1C1917',
+            muted: '#6B6560',
+            terracotta: '#C85A32',
+            terracottaDark: '#A94825',
+            sage: '#4A6B5D',
+            sageLight: '#E8F0EC',
+            sand: '#F2ECE4',
+            darkBg: '#161412',
+            darkSurface: '#211E1B',
+            darkBorder: '#332E29',
+            darkText: '#F5F1EB',
+            darkMuted: '#A8A096'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 6px 24px -4px rgba(28, 25, 23, 0.07)',
+            editorialHover: '0 14px 32px -6px rgba(28, 25, 23, 0.12)',
+            sheet: '0 -12px 42px -6px rgba(28, 25, 23, 0.22)',
+            nav: '0 -4px 20px rgba(28, 25, 23, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles for Sliders, Hotspot Pulse, Animations & Clean Scrollbars -->
+  <style>
+    html, body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Before/After Range Slider Overlay */
+    .ba-range {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: ew-resize;
+      margin: 0;
+    }
+    .ba-range:focus { outline: none; }
+    .ba-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 48px;
+      height: 100%;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range::-moz-range-thumb {
+      width: 48px;
+      height: 100%;
+      background: transparent;
+      border: none;
+      cursor: ew-resize;
+    }
+
+    /* Glowing Hotspot Pulse */
+    @keyframes hotspotRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .hotspot-pulse::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #C85A32;
+      animation: hotspotRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+      z-index: -1;
+    }
+    .hotspot-discovered::before {
+      background-color: #4A6B5D;
+    }
+
+    /* Smooth Entrance Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeUp 0.28s ease-out forwards; }
+
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); opacity: 0.5; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-sheet { animation: sheetSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Smooth Image Fade-In */
+    .img-fade {
+      transition: opacity 0.35s ease-in-out, transform 0.5s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-alabaster text-charcoal dark:bg-darkBg dark:text-darkText antialiased transition-colors duration-200 selection:bg-terracotta/20 pb-24 lg:pb-10">
+
+  <!-- ==================== STICKY GLASS TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-alabaster/90 dark:bg-darkBg/90 backdrop-blur-md border-b border-borderSoft dark:border-darkBorder">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button type="button" onclick="switchTab('explore')" class="flex items-center gap-2.5 text-left shrink-0 group focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-charcoal dark:bg-terracotta text-alabaster flex items-center justify-center shadow-sm group-active:scale-95 transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V11a8 8 0 0 1 16 0v9" />
+            <path d="M2 20h20" />
+            <path d="M12 3v17" />
+            <path d="M4 13h16" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="font-serif text-xl font-bold tracking-tight leading-none">
+            Havenly<span class="text-terracotta">Space</span>
+          </h1>
+          <p class="text-[10px] font-semibold uppercase tracking-widest text-muted dark:text-darkMuted mt-0.5 hidden sm:block">Small-Space Living</p>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Desktop Navigation" class="hidden lg:flex items-center gap-1 bg-sand/70 dark:bg-darkSurface p-1 rounded-full border border-borderSoft dark:border-darkBorder">
+        <button type="button" data-tab="explore" onclick="switchTab('explore')" class="desktop-nav-btn px-4 py-1.5 rounded-full text-xs font-bold transition">Explore</button>
+        <button type="button" data-tab="makeovers" onclick="switchTab('makeovers')" class="desktop-nav-btn px-4 py-1.5 rounded-full text-xs font-semibold transition">Makeovers</button>
+        <button type="button" data-tab="quiz" onclick="switchTab('quiz')" class="desktop-nav-btn px-4 py-1.5 rounded-full text-xs font-semibold transition">Fix Quiz</button>
+        <button type="button" data-tab="tools" onclick="switchTab('tools')" class="desktop-nav-btn px-4 py-1.5 rounded-full text-xs font-semibold transition">Tools</button>
+        <button type="button" data-tab="saved" onclick="switchTab('saved')" class="desktop-nav-btn px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5">
+          Saved
+          <span id="desktop-saved-badge" class="px-1.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold">0</span>
+        </button>
+      </nav>
+
+      <!-- Header Right Controls: Search (Desktop), Surprise Me, Theme Toggle -->
+      <div class="flex items-center gap-2">
+        <!-- Surprise Me Random Hack Button -->
+        <button
+          type="button"
+          onclick="openSurpriseIdea()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-full bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow-sm active:scale-95 transition"
+          title="Open a random small-space hack"
+        >
+          <span aria-hidden="true">✨</span>
+          <span class="hidden sm:inline">Surprise Me</span>
+        </button>
+
+        <!-- Warm / Dark Mode Toggle -->
+        <button
+          id="theme-toggle-btn"
+          type="button"
+          onclick="toggleTheme()"
+          aria-label="Toggle dark mode"
+          class="w-9 h-9 rounded-full bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder flex items-center justify-center text-charcoal dark:text-darkText hover:border-terracotta transition active:scale-95"
+        >
+          <span id="theme-icon-sun" class="hidden text-sm">☀️</span>
+          <span id="theme-icon-moon" class="text-sm">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: EXPLORE (24 IDEAS + FILTERS + NATIVE AD SLOTS)                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-explore" class="tab-view animate-fade">
+      <!-- Hero & Live Search Row -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-full bg-sageLight dark:bg-sage/20 text-sage dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-1.5">
+            24 Curated Blueprints • 8 Rooms
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold leading-tight">
+            Smart decor for <span class="italic text-terracotta">every</span> square inch.
+          </h2>
+        </div>
+
+        <!-- Live Search Bar -->
+        <div class="relative w-full md:w-80 lg:w-96">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted dark:text-darkMuted pointer-events-none">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            id="explore-search"
+            type="text"
+            placeholder="Search pantry, closet, renter, balcony..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder text-sm placeholder:text-muted/70 focus:outline-none focus:border-terracotta focus:ring-2 focus:ring-terracotta/15 transition"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-sand dark:bg-darkBorder text-xs font-bold flex items-center justify-center"
+            aria-label="Clear search"
+          >✕</button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Pills (All + 8 Categories with Counts) -->
+      <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Quick Filter Chips Row: Budget, Renter-Friendly, Grid/List View -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-3 mb-4 border-y border-borderSoft dark:border-darkBorder">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-muted dark:text-darkMuted mr-1">Budget:</span>
+          <div id="budget-filter-pills" class="flex flex-wrap items-center gap-1.5">
+            <!-- Populated via JS -->
+          </div>
+          <!-- Renter-Friendly Only Toggle -->
+          <button
+            id="renter-toggle-btn"
+            type="button"
+            onclick="toggleRenterFilter()"
+            class="ml-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition active:scale-95"
+          >
+            🔑 Renter-Friendly
+          </button>
+        </div>
+
+        <!-- Result Count & Grid/List Switcher -->
+        <div class="flex items-center gap-3 ml-auto">
+          <span id="explore-count" class="text-xs font-medium text-muted dark:text-darkMuted">24 ideas</span>
+          <div class="flex items-center bg-sand dark:bg-darkSurface rounded-xl p-0.5 border border-borderSoft dark:border-darkBorder">
+            <button id="view-grid-btn" type="button" onclick="setViewMode('grid')" class="px-2.5 py-1 rounded-lg text-xs font-bold transition" aria-label="Grid View">⊞ Grid</button>
+            <button id="view-list-btn" type="button" onclick="setViewMode('list')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition" aria-label="List View">☰ List</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ideas Feed Container (Responsive Grid or List + Native Adsterra Slots) -->
+      <div id="ideas-feed">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: MAKEOVERS (3 REAL-PHOTO BEFORE/AFTER + 2 HOTSPOT ROOMS)        -->
+    <!-- ===================================================================== -->
+    <section id="tab-makeovers" class="tab-view hidden animate-fade space-y-10">
+      <!-- Part A: 3 Real-Photo Before & After Swipe Sliders -->
+      <div>
+        <div class="mb-5">
+          <span class="inline-block px-2.5 py-1 rounded-full bg-terracotta/10 text-terracotta text-[11px] font-bold uppercase tracking-wider mb-1.5">
+            Drag to Compare
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Real-Photo Before &amp; After Makeovers</h2>
+          <p class="text-sm text-muted dark:text-darkMuted mt-1">Slide the center handle left or right to compare cramped layouts against calm, organized transformations.</p>
+        </div>
+
+        <div id="before-after-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- ADSTERRA DISPLAY BANNER SLOT (Directly Below Before/After Sliders) -->
+      <div class="rounded-2xl bg-sand/70 dark:bg-darkSurface border border-dashed border-borderSoft dark:border-darkBorder p-4 text-center">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-muted/70 dark:text-darkMuted mb-2">Sponsored Space</p>
+        <div class="min-h-[100px] sm:min-h-[120px] rounded-xl bg-surface dark:bg-darkBg/60 border border-borderSoft dark:border-darkBorder flex items-center justify-center px-4">
+          <!-- PASTE ADSTERRA DISPLAY BANNER CODE (300x250 / 320x50) HERE -->
+          <span class="text-xs font-medium text-muted dark:text-darkMuted">Adsterra Display Banner Slot (300×250 or 320×50)</span>
+        </div>
+      </div>
+
+      <!-- Part B: 2 Switchable Glowing Hotspot Rooms -->
+      <div class="pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-sageLight dark:bg-sage/20 text-sage dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-1.5">
+              Interactive Room Explorer
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold">Tap the Glowing Secrets</h2>
+          </div>
+
+          <!-- Switch Between 2 Rooms -->
+          <div class="inline-flex bg-sand dark:bg-darkSurface p-1 rounded-2xl border border-borderSoft dark:border-darkBorder self-start">
+            <button id="room-btn-kitchen" type="button" onclick="selectHotspotRoom('kitchen')" class="px-4 py-2 rounded-xl text-xs font-bold transition">
+              🍳 Small Kitchen Studio
+            </button>
+            <button id="room-btn-living" type="button" onclick="selectHotspotRoom('living')" class="px-4 py-2 rounded-xl text-xs font-semibold transition">
+              🛋️ Cozy Living Sanctuary
+            </button>
+          </div>
+        </div>
+
+        <!-- Secrets Unlocked Progress Bar -->
+        <div class="rounded-2xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-4 mb-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-bold mb-2">
+            <span id="hotspot-room-title" class="text-charcoal dark:text-darkText">Small Kitchen Studio</span>
+            <span id="hotspot-progress-text" class="text-sage dark:text-emerald-300">Secrets Unlocked: 0 / 5</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-sand dark:bg-darkBorder overflow-hidden">
+            <div id="hotspot-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Room Image + Floating Detail Card -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-7 relative rounded-3xl overflow-hidden border border-borderSoft dark:border-darkBorder shadow-editorial bg-sand dark:bg-darkSurface aspect-[4/3] select-none">
+            <img
+              id="hotspot-room-img"
+              src=""
+              alt="Interactive room layout"
+              class="w-full h-full object-cover img-fade"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/EAE4DC/4A6B5D?text=HavenlySpace+Room';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-transparent pointer-events-none"></div>
+            <!-- 5 Pulsing "+" Hotspot Dots Layer -->
+            <div id="hotspot-dots-layer" class="absolute inset-0"></div>
+          </div>
+
+          <!-- Sleek Secret Reveal Card -->
+          <div id="hotspot-detail-card" class="lg:col-span-5 rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-5 shadow-editorial">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: FIX QUIZ (4-STEP INTERACTIVE ROOM DIAGNOSIS)                   -->
+    <!-- ===================================================================== -->
+    <section id="tab-quiz" class="tab-view hidden animate-fade max-w-3xl mx-auto">
+      <!-- Quiz Wizard -->
+      <div id="quiz-wizard" class="rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-5 sm:p-8 shadow-editorial">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-terracotta">4-Step Room Diagnosis</span>
+          <span id="quiz-step-label" class="text-xs font-semibold text-muted dark:text-darkMuted">Step 1 of 4</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-sand dark:bg-darkBorder overflow-hidden mb-6">
+          <div id="quiz-progress-bar" class="h-full bg-terracotta rounded-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+
+        <div id="quiz-question-area"></div>
+
+        <div id="quiz-nav-footer" class="mt-6 pt-4 border-t border-borderSoft dark:border-darkBorder flex items-center justify-between hidden">
+          <button type="button" onclick="prevQuizStep()" class="text-xs font-bold text-muted hover:text-charcoal dark:hover:text-darkText px-3 py-1.5 rounded-lg">
+            ← Previous Step
+          </button>
+          <span class="text-[11px] text-muted dark:text-darkMuted">Tap an option to continue</span>
+        </div>
+      </div>
+
+      <!-- Quiz Result View -->
+      <div id="quiz-result" class="hidden space-y-6 animate-fade">
+        <!-- ADSTERRA DISPLAY BANNER SLOT (Directly Above Quiz Results) -->
+        <div class="rounded-2xl bg-sand/70 dark:bg-darkSurface border border-dashed border-borderSoft dark:border-darkBorder p-4 text-center">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-muted/70 dark:text-darkMuted mb-2">Sponsored Space</p>
+          <div class="min-h-[90px] rounded-xl bg-surface dark:bg-darkBg/60 border border-borderSoft dark:border-darkBorder flex items-center justify-center px-4">
+            <!-- PASTE ADSTERRA QUIZ DISPLAY BANNER CODE HERE -->
+            <span class="text-xs font-medium text-muted dark:text-darkMuted">Adsterra Quiz Result Banner Slot (300×250 / 320×50)</span>
+          </div>
+        </div>
+
+        <div id="quiz-result-body" class="space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: TOOLS (SUB-TABS: SPRINT, CALCULATOR, PAINT MATCHER)            -->
+    <!-- ===================================================================== -->
+    <section id="tab-tools" class="tab-view hidden animate-fade max-w-4xl mx-auto">
+      <div class="mb-5">
+        <span class="inline-block px-2.5 py-1 rounded-full bg-terracotta/10 text-terracotta text-[11px] font-bold uppercase tracking-wider mb-1.5">
+          Interactive Home Toolkit
+        </span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold">Calculators, Timers &amp; Paint Matching</h2>
+      </div>
+
+      <!-- Sub-Tabs Switcher -->
+      <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-sand dark:bg-darkSurface border border-borderSoft dark:border-darkBorder mb-6">
+        <button id="subtab-btn-sprint" type="button" onclick="switchToolSubTab('sprint')" class="py-2.5 px-2 rounded-xl text-xs font-bold transition text-center">
+          ⏱ 10-Min Sprint
+        </button>
+        <button id="subtab-btn-calc" type="button" onclick="switchToolSubTab('calc')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition text-center">
+          📐 Paint &amp; Rug Calc
+        </button>
+        <button id="subtab-btn-paint" type="button" onclick="switchToolSubTab('paint')" class="py-2.5 px-2 rounded-xl text-xs font-semibold transition text-center">
+          🎨 Paint Matcher
+        </button>
+      </div>
+
+      <!-- Sub-Tab A: 10-Minute Declutter Sprint -->
+      <div id="tool-panel-sprint" class="tool-panel rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-5 sm:p-7 shadow-editorial">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">10-Minute Declutter Sprint</h3>
+            <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-0.5">Pick a cluttered zone, start the clock, and check off all 6 micro-tasks.</p>
+          </div>
+          <div id="sprint-timer-display" class="font-mono text-3xl font-extrabold tracking-tight bg-sand dark:bg-darkBg px-4 py-2 rounded-2xl border border-borderSoft dark:border-darkBorder">
+            10:00
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 mb-5">
+          <button id="timer-start-btn" type="button" onclick="toggleSprintTimer()" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white text-xs font-bold shadow-sm active:scale-95 transition">
+            Start 10:00 Timer
+          </button>
+          <button type="button" onclick="resetSprintTimer()" class="px-5 py-2.5 rounded-xl bg-sand dark:bg-darkBorder text-xs font-bold active:scale-95 transition">
+            Reset Clock
+          </button>
+        </div>
+
+        <!-- Room Presets -->
+        <div id="sprint-presets" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5"></div>
+
+        <!-- Live Progress Bar -->
+        <div class="mb-4">
+          <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+            <span id="sprint-progress-label" class="text-muted dark:text-darkMuted">0 of 6 completed</span>
+            <span id="sprint-progress-pct" class="text-sage dark:text-emerald-300">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-sand dark:bg-darkBorder overflow-hidden">
+            <div id="sprint-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Confetti-Style Completion Banner -->
+        <div id="sprint-complete-banner" class="hidden mb-4 rounded-2xl bg-sageLight dark:bg-sage/25 border border-sage/40 p-4 flex items-center gap-3 animate-fade">
+          <span class="text-2xl" aria-hidden="true">🎉</span>
+          <div>
+            <p class="text-sm font-bold">Sprint Crushed! Your space just breathed a sigh of relief.</p>
+            <p class="text-xs text-muted dark:text-darkMuted">Consistency beats perfection—try another zone tomorrow.</p>
+          </div>
+        </div>
+
+        <!-- 6 Checkable Micro-Tasks -->
+        <div id="sprint-checklist" class="space-y-2.5"></div>
+
+        <div class="mt-4 flex justify-end">
+          <button type="button" onclick="clearSprintChecks()" class="text-xs font-semibold text-muted hover:text-terracotta transition">
+            Uncheck all tasks
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Tab B: Room Paint & Rug Calculator -->
+      <div id="tool-panel-calc" class="tool-panel hidden rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-5 sm:p-7 shadow-editorial">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold">Room Paint, Rug &amp; Curtain Calculator</h3>
+        <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1 mb-5">Enter your room dimensions in feet for instant interior-designer measurements.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div>
+            <label for="calc-width" class="block text-xs font-bold mb-1.5">Room Width (ft)</label>
+            <input id="calc-width" type="number" min="5" max="45" step="0.5" value="11" oninput="updateRoomCalculator()" class="w-full px-4 py-3 rounded-xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder text-base font-bold focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="calc-length" class="block text-xs font-bold mb-1.5">Room Length (ft)</label>
+            <input id="calc-length" type="number" min="5" max="45" step="0.5" value="13" oninput="updateRoomCalculator()" class="w-full px-4 py-3 rounded-xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder text-base font-bold focus:outline-none focus:border-terracotta" />
+          </div>
+          <div>
+            <label for="calc-height" class="block text-xs font-bold mb-1.5">Ceiling Height (ft)</label>
+            <input id="calc-height" type="number" min="7" max="16" step="0.5" value="8" oninput="updateRoomCalculator()" class="w-full px-4 py-3 rounded-xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder text-base font-bold focus:outline-none focus:border-terracotta" />
+          </div>
+        </div>
+
+        <div id="calc-output-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Sub-Tab C: Designer Paint Palette Matcher -->
+      <div id="tool-panel-paint" class="tool-panel hidden rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-5 sm:p-7 shadow-editorial">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold">Designer Paint Palette Matcher</h3>
+        <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1 mb-5">Pick a base wall color to preview matching trim, accent, and wood tones. Tap any swatch to copy its hex code.</p>
+
+        <div id="paint-base-buttons" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Live Stylized Room Preview Card -->
+        <div class="rounded-2xl overflow-hidden border border-borderSoft dark:border-darkBorder mb-5">
+          <svg viewBox="0 0 600 220" class="w-full h-auto block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live wall, trim, accent, and wood tone room preview">
+            <rect id="pm-wall" x="0" y="0" width="600" height="168" fill="#F4EFE6" />
+            <polygon points="35,0 165,0 240,168 65,168" fill="#FFFFFF" opacity="0.16" />
+            <rect id="pm-trim-top" x="0" y="0" width="600" height="11" fill="#FFFFFF" />
+            <rect id="pm-trim-bot" x="0" y="154" width="600" height="14" fill="#FFFFFF" />
+            <rect id="pm-wood-floor" x="0" y="168" width="600" height="52" fill="#C9A882" />
+            <!-- Framed Wall Art -->
+            <rect x="80" y="42" width="84" height="72" rx="4" fill="#FFFFFF" stroke="#D7CFC4" stroke-width="2" />
+            <circle id="pm-accent-art" cx="122" cy="78" r="20" fill="#C85A32" opacity="0.88" />
+            <!-- Minimalist Sofa & Accent Cushion -->
+            <rect x="230" y="96" width="215" height="76" rx="14" fill="#FFFFFF" stroke="#DDD5CA" stroke-width="2" />
+            <rect id="pm-accent-pillow" x="372" y="110" width="48" height="40" rx="10" fill="#C85A32" />
+            <!-- Wood Side Table + Plant -->
+            <rect id="pm-wood-table" x="472" y="124" width="64" height="48" rx="6" fill="#C9A882" stroke="#9B7A54" stroke-width="1.5" />
+            <rect id="pm-accent-pot" x="490" y="98" width="28" height="26" rx="5" fill="#C85A32" />
+            <path d="M504 98 C490 78, 496 64, 504 82 C512 64, 522 78, 504 98 Z" fill="#4A6B5D" />
+          </svg>
+        </div>
+
+        <div id="paint-swatches-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+        <div id="paint-advice-box" class="rounded-2xl bg-sand/70 dark:bg-darkBg border border-borderSoft dark:border-darkBorder p-4 text-xs sm:text-sm leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: SAVED (PERSONAL MOODBOARD WITH TRIED-IT TRACKING)              -->
+    <!-- ===================================================================== -->
+    <section id="tab-saved" class="tab-view hidden animate-fade">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold">Your Personal Moodboard</h2>
+          <p class="text-sm text-muted dark:text-darkMuted mt-1">Saved privately on this device. Mark completed hacks as "Tried It ✓" to track your home transformation.</p>
+        </div>
+
+        <!-- Saved Filter Tabs -->
+        <div class="inline-flex bg-sand dark:bg-darkSurface p-1 rounded-2xl border border-borderSoft dark:border-darkBorder self-start">
+          <button id="saved-filter-all" type="button" onclick="setSavedFilter('all')" class="px-4 py-2 rounded-xl text-xs font-bold transition">All Saved</button>
+          <button id="saved-filter-tried" type="button" onclick="setSavedFilter('tried')" class="px-4 py-2 rounded-xl text-xs font-semibold transition">Tried It ✓</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar for Makeover Journey -->
+      <div id="saved-progress-card" class="hidden rounded-2xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-4 mb-5 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+          <span>Makeover Progress</span>
+          <span id="saved-progress-text" class="text-sage dark:text-emerald-300">0 of 0 tried</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-sand dark:bg-darkBorder overflow-hidden">
+          <div id="saved-progress-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="saved-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14 pt-6 pb-8 border-t border-borderSoft dark:border-darkBorder text-center">
+    <p class="font-serif text-base font-bold">Havenly<span class="text-terracotta">Space</span></p>
+    <p class="text-xs text-muted dark:text-darkMuted mt-1">Small-Space Decor, Real Makeovers &amp; Practical Room Tools.</p>
+  </footer>
+
+  <!-- ==================== FIXED MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav aria-label="Mobile Navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-surface/95 dark:bg-darkSurface/95 backdrop-blur-md border-t border-borderSoft dark:border-darkBorder shadow-nav">
+    <div class="grid grid-cols-5 gap-1 px-2 py-2 max-w-xl mx-auto">
+      <button type="button" data-tab="explore" onclick="switchTab('explore')" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>
+        <span class="text-[10px] font-bold">Explore</span>
+      </button>
+      <button type="button" data-tab="makeovers" onclick="switchTab('makeovers')" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><line x1="12" y1="4" x2="12" y2="20"></line><polyline points="8 10 6 12 8 14"></polyline><polyline points="16 10 18 12 16 14"></polyline></svg>
+        <span class="text-[10px] font-semibold">Makeovers</span>
+      </button>
+      <button type="button" data-tab="quiz" onclick="switchTab('quiz')" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"></path></svg>
+        <span class="text-[10px] font-semibold">Fix Quiz</span>
+      </button>
+      <button type="button" data-tab="tools" onclick="switchTab('tools')" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-xl transition">
+        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+        <span class="text-[10px] font-semibold">Tools</span>
+      </button>
+      <button type="button" data-tab="saved" onclick="switchTab('saved')" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1 rounded-xl transition">
+        <div class="relative">
+          <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+          <span id="mobile-saved-badge" class="hidden absolute -top-1 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-terracotta text-white text-[9px] font-bold flex items-center justify-center">0</span>
+        </div>
+        <span class="text-[10px] font-semibold">Saved</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== FULL BLUEPRINT BOTTOM-SHEET MODAL ==================== -->
+  <div id="blueprint-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-charcoal/60 backdrop-blur-[2px] p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="absolute inset-0" onclick="closeBlueprintModal()"></div>
+    <div class="relative w-full max-w-2xl max-h-[92vh] bg-surface dark:bg-darkSurface rounded-t-3xl sm:rounded-3xl shadow-sheet flex flex-col overflow-hidden animate-sheet">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-5 py-3 border-b border-borderSoft dark:border-darkBorder shrink-0">
+        <span class="text-xs font-bold uppercase tracking-wider text-muted dark:text-darkMuted">Full Makeover Blueprint</span>
+        <button type="button" onclick="closeBlueprintModal()" aria-label="Close modal" class="w-9 h-9 rounded-full bg-sand dark:bg-darkBorder hover:bg-terracotta hover:text-white flex items-center justify-center text-sm font-bold transition">✕</button>
+      </div>
+      <!-- Scrollable Body -->
+      <div id="modal-body" class="overflow-y-auto px-5 py-5 space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-wrap" class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] pointer-events-none transition-all duration-300 opacity-0 -translate-y-2">
+    <div id="toast-msg" class="px-4 py-2.5 rounded-full bg-charcoal dark:bg-alabaster text-alabaster dark:text-charcoal text-xs font-bold shadow-lg whitespace-nowrap">
+      Saved!
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- APPLICATION DATA & LOGIC                                                  -->
+  <!-- ========================================================================= -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. EASY-TO-EDIT IDEAS DATABASE (24 IDEAS ACROSS 8 DISTINCT CATEGORIES)
+     * =========================================================================
+     */
+    const IDEAS_DATA = [
+      // ---- KITCHEN & PANTRY (3) ----
+      {
+        id: 'kp-1',
+        title: 'Clear Decanted Pantry Wall',
+        category: 'Kitchen & Pantry',
+        budgetTag: 'Under $25',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+35% Shelf Capacity',
+        imageUrl: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Swap bulky half-empty cardboard boxes for uniform stackable clear jars so you see every ingredient at a glance.',
+        detailedSteps: [
+          'Pull everything off your pantry shelves and discard expired spices or stale dry goods.',
+          'Group staples into 4 clear zones: Baking, Grains & Pasta, Everyday Snacks, and Breakfast.',
+          'Decant loose bags into square airtight containers—square shapes waste zero corner space compared to round jars.',
+          'Place minimalist waterproof labels on the front and store tall containers toward the back.'
+        ],
+        proDesignerTip: 'Square stackable canisters fit up to 35% more volume per shelf than mismatched store boxes and stop accidental double-buying.',
+        colorPalette: ['#FAF8F5', '#C85A32', '#4A6B5D']
+      },
+      {
+        id: 'kp-2',
+        title: 'Slim Pull-Out Fridge-Gap Spice Rack',
+        category: 'Kitchen & Pantry',
+        budgetTag: 'Under $25',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+40% Cabinet Space',
+        imageUrl: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Turn the ignored 6-inch gap beside your refrigerator into a rolling vertical spice and oil station.',
+        detailedSteps: [
+          'Measure the exact width between your refrigerator side panel and the adjacent wall or counter.',
+          'Slide in a narrow 4-tier rolling cart (5 to 6 inches wide) with raised lip rails so bottles stay secure.',
+          'Load your most-used cooking oils, vinegars, and daily seasonings on the top two tiers.',
+          'Store foil wraps, parchment paper, and extra sauces on the lower tiers for effortless pull-out access.'
+        ],
+        proDesignerTip: 'Clearing oils and spice bottles off your main countertop instantly opens up extra meal-prep room in a galley kitchen.',
+        colorPalette: ['#F3EFE9', '#B88762', '#3F5A4E']
+      },
+      {
+        id: 'kp-3',
+        title: 'Cozy Under-Cabinet Coffee Nook',
+        category: 'Kitchen & Pantry',
+        budgetTag: 'Under $50',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+25% Counter Space',
+        imageUrl: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Corral mugs, beans, and spoons into one dedicated 18-inch coffee corner using under-shelf hooks and a slim tray.',
+        detailedSteps: [
+          'Pick an 18-inch counter corner near an outlet and clear away unrelated appliances.',
+          'Slide a no-drill under-cabinet mug hook rack onto the upper shelf to hang 4–6 favorite ceramic mugs.',
+          'Place a wooden riser or stone tray underneath to anchor your brewer, sugar jar, and stir spoons.',
+          'Add a rechargeable warm under-cabinet LED light bar for a boutique cafe glow every morning.'
+        ],
+        proDesignerTip: 'Grouping coffee essentials on a single tray turns 7 scattered items into 1 intentional visual vignette.',
+        colorPalette: ['#EFEAE2', '#9E5A3B', '#2C2A28']
+      },
+
+      // ---- LIVING ROOM (3) ----
+      {
+        id: 'lr-1',
+        title: 'Floating Media Console Trick',
+        category: 'Living Room',
+        budgetTag: 'Upgrade',
+        timeTag: 'Weekend Project',
+        renterFriendly: false,
+        spaceSaved: '+20% Visual Floor',
+        imageUrl: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Lift your TV console 10 inches off the floor so natural light travels underneath and makes a narrow living room feel wider.',
+        detailedSteps: [
+          'Mount your TV at seated eye level (roughly 42 inches from the floor to the center of the screen).',
+          'Install a slim wall-mounted floating console 8–10 inches below the screen, anchored into wall studs.',
+          'Route all power and HDMI cables through a paintable cord channel matching your wall color.',
+          'Keep the floor directly underneath completely clear—or tuck two identical woven floor poufs neatly below.'
+        ],
+        proDesignerTip: 'Your brain judges room size by how much continuous floor it can see—exposing the floor line expands perceived square footage.',
+        colorPalette: ['#FAF8F5', '#C69F78', '#4A6B5D']
+      },
+      {
+        id: 'lr-2',
+        title: 'Hidden-Storage Ottoman Lounge',
+        category: 'Living Room',
+        budgetTag: 'Under $50',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+30% Hidden Storage',
+        imageUrl: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Swap a sharp-cornered coffee table for a round lift-top storage ottoman that hides blankets, remotes, and board games.',
+        detailedSteps: [
+          'Measure at least 16–18 inches of walking clearance between your sofa edge and the ottoman.',
+          'Choose a rounded upholstered ottoman in warm boucle or linen to soften tight apartment walkways.',
+          'Store throw blankets, extra cushions, and charging cords inside the hollow interior compartment.',
+          'Top one side with a sturdy wood or travertine tray so you still have a flat spot for drinks and candles.'
+        ],
+        proDesignerTip: 'Round silhouettes improve traffic flow in small living rooms and eliminate bruised shins in narrow spaces.',
+        colorPalette: ['#F4EFE8', '#C85A32', '#7E7266']
+      },
+      {
+        id: 'lr-3',
+        title: 'Vertical Gallery Wall Illusion',
+        category: 'Living Room',
+        budgetTag: 'Free DIY',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+15% Ceiling Height',
+        imageUrl: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Draw the eye upward with a tall, cohesive gallery column and high-hung curtains that make 8-foot ceilings feel grand.',
+        detailedSteps: [
+          'Lay out 5–7 matching frames on the floor first, keeping a strict 2-inch gap between every frame.',
+          'Extend the top row higher than usual—about 12 inches below the ceiling—to pull sightlines upward.',
+          'Use removable adhesive picture-hanging strips so renters leave zero nail holes behind.',
+          'Stick to a unified 2-color mat and frame palette so the wall feels curated rather than busy.'
+        ],
+        proDesignerTip: 'Hanging curtains 5 inches above the window frame alongside vertical art creates an instant architectural height boost.',
+        colorPalette: ['#FAF7F2', '#D4B895', '#1C1917']
+      },
+
+      // ---- BEDROOM & CLOSET (3) ----
+      {
+        id: 'bc-1',
+        title: 'Double-Rod Closet Doubler',
+        category: 'Bedroom & Closet',
+        budgetTag: 'Under $25',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+90% Hanging Space',
+        imageUrl: 'https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Instantly double a tiny reach-in closet by suspending a second lower rod beneath your short shirts and jackets.',
+        detailedSteps: [
+          'Group all short-hanging tops, blouses, and folded pants on the left half of your existing rod.',
+          'Hook an adjustable drop-down closet rod extender onto the top bar—no tools or drilling required.',
+          'Hang trousers, skirts, and shorts on the new lower rod to claim the wasted 3 feet of empty air.',
+          'Switch to slim velvet hangers to gain an extra 25% horizontal width across both rods.'
+        ],
+        proDesignerTip: 'Sorting clothes from shortest to longest creates a clean diagonal line that makes even a packed closet feel boutique-ready.',
+        colorPalette: ['#F6F2EB', '#B97C56', '#3A3A38']
+      },
+      {
+        id: 'bc-2',
+        title: 'Floating Bedside Ledge',
+        category: 'Bedroom & Closet',
+        budgetTag: 'Under $25',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+100% Floor Clearance',
+        imageUrl: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Replace chunky nightstands with a sleek 6-inch floating wall shelf and plug-in warm sconce in tight bedrooms.',
+        detailedSteps: [
+          'Check mattress height and mark a level line 2 inches above the top of your mattress.',
+          'Install a slim 6-inch-deep floating ledge (or heavy-duty adhesive acrylic shelf for renters).',
+          'Keep strictly 3 essentials on top: a glass of water, a small ceramic ring dish, and your current book.',
+          'Mount a plug-in warm 2700K wall sconce above the shelf to free up every inch of ledge surface.'
+        ],
+        proDesignerTip: 'Removing two bulky nightstands visually widens a 9×10 bedroom by nearly a full foot.',
+        colorPalette: ['#F2ECE4', '#8C6A4E', '#5C7562']
+      },
+      {
+        id: 'bc-3',
+        title: 'Under-Bed Rolling Linen Drawers',
+        category: 'Bedroom & Closet',
+        budgetTag: 'Under $50',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+25 Sq Ft Storage',
+        imageUrl: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Turn the forgotten space beneath your bed into a dust-free seasonal wardrobe and spare bedding library.',
+        detailedSteps: [
+          'Measure the exact vertical clearance from floor to bed frame before picking lidded rolling bins.',
+          'Assign one clear category per bin: off-season knits on the left, spare sheet sets on the right.',
+          'Store each sheet set folded neatly inside its matching pillowcase so pairs never get separated.',
+          'Clip simple front label tags on the handles so you can pull the exact drawer out in 2 seconds.'
+        ],
+        proDesignerTip: 'Always use zippered or lidded containers under a bed—open trays gather dust fast and make the floor line look messy.',
+        colorPalette: ['#FAF8F5', '#D6C7B5', '#4A6B5D']
+      },
+
+      // ---- BATHROOM & UNDER-SINK (3) ----
+      {
+        id: 'bu-1',
+        title: 'Two-Tier Sliding Under-Sink System',
+        category: 'Bathroom & Under-Sink',
+        budgetTag: 'Under $25',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+60% Vanity Space',
+        imageUrl: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Work cleanly around awkward plumbing pipes using L-shaped pull-out drawers so back-row bottles never get lost.',
+        detailedSteps: [
+          'Empty the entire under-sink cabinet, wipe the floor, and toss expired toiletries.',
+          'Place an L-shaped 2-tier sliding organizer on either side of the central P-trap plumbing pipe.',
+          'Use the narrow top tier for daily skincare and toothpaste, and the deeper bottom pull-out for tall shampoos.',
+          'Line the cabinet floor with a washable silicone mat to protect wood from accidental drips.'
+        ],
+        proDesignerTip: 'Pull-out drawers turn dark deep cabinets into effortless access zones—no more kneeling to dig in the back.',
+        colorPalette: ['#F8F7F4', '#6E8578', '#C9BEB0']
+      },
+      {
+        id: 'bu-2',
+        title: 'Over-Toilet Spa Ladder',
+        category: 'Bathroom & Under-Sink',
+        budgetTag: 'Under $50',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+3 Vertical Tiers',
+        imageUrl: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Claim the blank wall above your toilet with a leaning wood ladder shelf for rolled towels, candles, and calm spa baskets.',
+        detailedSteps: [
+          'Measure the width of your toilet tank plus 2 inches of side clearance on both sides.',
+          'Position a slim freestanding over-toilet ladder rack so it requires zero wall drilling.',
+          'Roll fluffy neutral bath towels vertically on the middle shelf and tuck spare paper rolls in a lidded woven basket.',
+          'Add one dried eucalyptus stem in a matte ceramic vase on the top shelf to elevate the entire room.'
+        ],
+        proDesignerTip: 'Rolling towels instead of flat-folding fits 40% more linens on narrow shelves and gives a boutique hotel look.',
+        colorPalette: ['#FAF8F5', '#C29B73', '#4A6B5D']
+      },
+      {
+        id: 'bu-3',
+        title: 'Magnetic Inside-Cabinet Strip',
+        category: 'Bathroom & Under-Sink',
+        budgetTag: 'Free DIY',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+100% Drawer Order',
+        imageUrl: 'https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Put the blank inside panel of your vanity door to work holding tweezers, clippers, bobby pins, and brushes.',
+        detailedSteps: [
+          'Check interior shelf clearance so items mounted on the door never bump when closing.',
+          'Clean the inner door panel and press a slim adhesive magnetic bar along the upper third.',
+          'Snap metallic grooming tools—tweezers, nail scissors, bobby pins—directly onto the strip.',
+          'Attach one clear slim adhesive pocket below for hairbrushes or a compact corded dryer.'
+        ],
+        proDesignerTip: 'Getting tiny metal tools onto a magnetic door strip eliminates 80% of messy bathroom drawer digging.',
+        colorPalette: ['#F3F1ED', '#8A9A94', '#C39A63']
+      },
+
+      // ---- ENTRYWAY & MUDROOM (3) ----
+      {
+        id: 'em-1',
+        title: '7-Inch Narrow Flip-Drawer Shoe Zone',
+        category: 'Entryway & Mudroom',
+        budgetTag: 'Upgrade',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+70% Hallway Width',
+        imageUrl: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Hide 12+ pairs of everyday shoes inside an ultra-slim 7-inch-deep tilt-out cabinet that fits even the narrowest apartment hall.',
+        detailedSteps: [
+          'Measure your hallway width to ensure at least 32 inches of clear walking path remains.',
+          'Place an ultra-narrow flip-drawer shoe cabinet flush against the wall right inside the front door.',
+          'Use the flat top surface as a sleek console with one catch-all key bowl and a small framed mirror above.',
+          'Keep strictly everyday shoes inside—move seasonal boots to your main closet.'
+        ],
+        proDesignerTip: 'Hiding loose shoes behind closed tilt-drawers is the single fastest way to make an apartment entry feel calm.',
+        colorPalette: ['#F5F0E8', '#B88B64', '#1C1917']
+      },
+      {
+        id: 'em-2',
+        title: 'Pegboard Drop-Zone Wall',
+        category: 'Entryway & Mudroom',
+        budgetTag: 'Under $25',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+100% Surface Clear',
+        imageUrl: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Catch keys, totes, sunglasses, and mail within 3 feet of the front door using a modular wall pegboard.',
+        detailedSteps: [
+          'Pick a 24×24 inch vertical wall slice right beside your entry door.',
+          'Mount a warm wood or matte-white pegboard panel at chest height.',
+          'Add 4 sturdy pegs for tote bags and jackets, one small mail slot, and a mini ledge for sunglasses.',
+          'Empty your pockets onto the drop-zone the second you walk in so clutter never reaches the kitchen counter.'
+        ],
+        proDesignerTip: 'Modular pegboards adapt as seasons change—swap summer sunhat hooks for winter scarf bins in seconds.',
+        colorPalette: ['#FAF8F5', '#C85A32', '#6E655D']
+      },
+      {
+        id: 'em-3',
+        title: 'Woven Basket Storage Bench',
+        category: 'Entryway & Mudroom',
+        budgetTag: 'Under $50',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+2-in-1 Seating',
+        imageUrl: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Combine a comfortable spot to lace up shoes with 3 hidden woven baskets underneath for scarves, umbrellas, and pet gear.',
+        detailedSteps: [
+          'Slide a compact 36-inch wooden bench under your entryway hooks or mirror.',
+          'Tuck 3 identical woven seagrass or cotton-rope baskets into the lower cubbies.',
+          'Assign one basket per family member or category (Umbrellas, Pet Leashes, Everyday Slippers).',
+          'Add a slim textured seat cushion in warm oatmeal linen for instant welcoming charm.'
+        ],
+        proDesignerTip: 'Matching opaque baskets erase visual noise while keeping grab-and-go essentials within arm’s reach.',
+        colorPalette: ['#F4EFE6', '#C69F78', '#4A6B5D']
+      },
+
+      // ---- HOME OFFICE & STUDY (3) ----
+      {
+        id: 'ho-1',
+        title: 'Hidden "Cloffice" Inside a Closet',
+        category: 'Home Office & Study',
+        budgetTag: 'Under $50',
+        timeTag: 'Weekend Project',
+        renterFriendly: true,
+        spaceSaved: '+1 Full Room Zone',
+        imageUrl: 'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Convert a spare reach-in closet into a dedicated work-from-home nook you can literally close the door on at 5 PM.',
+        detailedSteps: [
+          'Clear out an unused hallway or guest closet and remove the lower hanging rod.',
+          'Slide in a compact 36–40 inch desk (or mount a butcher-block counter at 29 inches high).',
+          'Add two upper floating shelves for printers, notebooks, and warm task lighting.',
+          'Use a slim armless chair that tucks completely inside so the closet doors close smoothly after work.'
+        ],
+        proDesignerTip: 'Peel-and-stick textured wallpaper on the back closet wall turns a cramped nook into a designer focal point on video calls.',
+        colorPalette: ['#F3EFE9', '#4A6B5D', '#C85A32']
+      },
+      {
+        id: 'ho-2',
+        title: 'Scandinavian Pegboard Desk Wall',
+        category: 'Home Office & Study',
+        budgetTag: 'Under $25',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+65% Desktop Clear',
+        imageUrl: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Lift headphones, pens, notebooks, and charging hubs off a small desk onto a clean vertical wall grid.',
+        detailedSteps: [
+          'Remove every pen cup, sticky-note pad, and loose charger from your desk surface.',
+          'Mount a crisp Scandinavian pegboard centered 6 inches above your monitor line.',
+          'Clip on a headphone hook, two slim stationery cups, and a tiny shelf for a trailing pothos plant.',
+          'Leave at least 70% of your desktop completely bare for calmer, faster daily focus.'
+        ],
+        proDesignerTip: 'A clear desktop lowers visual fatigue and makes a 32-inch compact desk feel as roomy as an executive table.',
+        colorPalette: ['#FAF8F5', '#D2B48C', '#2E3430']
+      },
+      {
+        id: 'ho-3',
+        title: 'Zero-Cord Floating Work Nook',
+        category: 'Home Office & Study',
+        budgetTag: 'Free DIY',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+100% Cord-Free',
+        imageUrl: 'https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Banish tangled cable spaghetti under your desk in 10 minutes using an under-desk tray and reusable Velcro ties.',
+        detailedSteps: [
+          'Unplug everything and untangle power bricks, monitor cords, and phone chargers.',
+          'Mount a clamp-on or adhesive cable management tray directly beneath the back edge of your desk.',
+          'Rest your surge protector inside the tray and bundle excess cord length with reusable silicone ties.',
+          'Run just one single power cord neatly down the back of a desk leg to the wall outlet.'
+        ],
+        proDesignerTip: 'Hiding black cords is the #1 secret that makes budget desks look like magazine-worthy home offices.',
+        colorPalette: ['#F5F3EF', '#8E8880', '#1C1917']
+      },
+
+      // ---- BALCONY & PATIO (3) ----
+      {
+        id: 'bp-1',
+        title: 'Fold-Down Wall Bistro Bar',
+        category: 'Balcony & Patio',
+        budgetTag: 'Under $50',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+80% Balcony Floor',
+        imageUrl: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Enjoy morning coffee outdoors on a narrow 3-foot apartment balcony with a railing-hung drop-leaf bistro bar.',
+        detailedSteps: [
+          'Measure your balcony railing thickness and choose a clamp-on hanging wood balcony bar.',
+          'Pair it with two slim folding bistro chairs that lean flat against the wall when not in use.',
+          'Lay down interlocking acacia deck tiles over dull concrete for instant warm resort vibes.',
+          'Keep the railing bar clear except for a small solar lantern so you can fold it down anytime.'
+        ],
+        proDesignerTip: 'Railing-mounted tables give you a full cafe dining spot while keeping 100% of your floor footprint open.',
+        colorPalette: ['#F4EFE6', '#B87A52', '#4A6B5D']
+      },
+      {
+        id: 'bp-2',
+        title: 'Vertical Herb & Flower Wall',
+        category: 'Balcony & Patio',
+        budgetTag: 'Under $25',
+        timeTag: '1-Hour Hack',
+        renterFriendly: true,
+        spaceSaved: '+12 Potted Plants',
+        imageUrl: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Grow fresh basil, mint, rosemary, and trailing blooms upward on a slim tiered trellis without losing seating room.',
+        detailedSteps: [
+          'Check how many hours of direct sunlight your balcony wall receives before choosing herbs.',
+          'Lean a narrow cedar plant ladder or hang a breathable felt pocket planter along one side wall.',
+          'Place sun-loving rosemary and thyme at the top, and shade-tolerant mint or ferns lower down.',
+          'Use lightweight terracotta-look resin pots with built-in saucers to protect downstairs neighbors.'
+        ],
+        proDesignerTip: 'A lush vertical green wall doubles as a natural privacy screen for close-set city apartment balconies.',
+        colorPalette: ['#EEF2EC', '#4A6B5D', '#C85A32']
+      },
+      {
+        id: 'bp-3',
+        title: 'Warm String-Light Floor Lounge',
+        category: 'Balcony & Patio',
+        budgetTag: 'Under $25',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+Cozy Outdoor Room',
+        imageUrl: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Transform a bare concrete balcony into a magical evening retreat with weatherproof bistro lights and outdoor floor cushions.',
+        detailedSteps: [
+          'Roll out a flat-weave indoor/outdoor rug sized to cover 80% of the balcony floor.',
+          'Drape warm-white 2200K LED bistro string lights along the upper rail using removable zip ties or clips.',
+          'Stack two oversized water-resistant floor cushions against the wall for relaxed evening lounging.',
+          'Add a low pouf or crate as a drink stand and a citronella candle for cozy summer nights.'
+        ],
+        proDesignerTip: 'Warm 2200K amber bulbs make concrete balconies feel like European courtyard cafes after sunset.',
+        colorPalette: ['#2C2825', '#E8B872', '#C85A32']
+      },
+
+      // ---- LAUNDRY & UTILITY (3) ----
+      {
+        id: 'lu-1',
+        title: 'Waterfall Folding Counter Over Machines',
+        category: 'Laundry & Utility',
+        budgetTag: 'Upgrade',
+        timeTag: 'Weekend Project',
+        renterFriendly: true,
+        spaceSaved: '+12 Sq Ft Counter',
+        imageUrl: 'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Bridge the awkward gap above front-loading washer and dryer units with a smooth wood butcher-block folding counter.',
+        detailedSteps: [
+          'Measure the combined width and depth of your front-load machines, adding 1 inch of side airflow.',
+          'Place non-slip vibration pads on top of the machines and rest a finished wood counter cleanly across.',
+          'Keep one woven basket on top for stray socks and a sleek glass jar for laundry pods.',
+          'Fold warm clothes straight out of the dryer so laundry baskets never pile up in your bedroom.'
+        ],
+        proDesignerTip: 'A continuous counter hides hoses and stops socks from ever falling into the black hole behind the washer.',
+        colorPalette: ['#FAF8F5', '#C2956B', '#5A6B63']
+      },
+      {
+        id: 'lu-2',
+        title: 'Magnetic Washer-Side Caddy',
+        category: 'Laundry & Utility',
+        budgetTag: 'Under $25',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+4 Daily Essentials',
+        imageUrl: 'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Snap heavy-duty magnetic shelves onto the steel side of your washer or dryer for dryer balls, stain sticks, and lint bins.',
+        detailedSteps: [
+          'Test the side panel of your washing machine or dryer with a fridge magnet to confirm steel grip.',
+          'Snap on a 2-tier magnetic laundry shelf plus a slim magnetic lint bin with a flip lid.',
+          'Store wool dryer balls, stain remover spray, and clothespins right where you load clothes.',
+          'Add a magnetic folding drying bar below for air-drying delicate tops without floor racks.'
+        ],
+        proDesignerTip: 'Mounting a dedicated magnetic lint bin right on the dryer side keeps utility closets spotless.',
+        colorPalette: ['#F6F4F0', '#4A6B5D', '#1C1917']
+      },
+      {
+        id: 'lu-3',
+        title: 'Slim Rolling Utility Cart',
+        category: 'Laundry & Utility',
+        budgetTag: 'Under $25',
+        timeTag: '10-Min Fix',
+        renterFriendly: true,
+        spaceSaved: '+5-Inch Gap Hack',
+        imageUrl: 'https://images.unsplash.com/photo-1584622781564-1d987f7333c1?auto=format&fit=crop&w=800&q=80',
+        shortSummary: 'Tuck detergents, softeners, and cleaning cloths into a 5-inch rolling cart that glides cleanly between your washer and dryer.',
+        detailedSteps: [
+          'Measure the narrow gap between your machines or between the washer and side wall.',
+          'Assemble a 3- or 4-tier slim metal rolling cart with smooth caster wheels.',
+          'Place heavy liquid detergents on the bottom tier for stability and stain sprays on top.',
+          'Roll the cart out when doing laundry and tuck it completely out of sight when finished.'
+        ],
+        proDesignerTip: 'Decanting bright plastic detergent jugs into clear glass dispensers instantly calms down a tiny laundry closet.',
+        colorPalette: ['#F3EFEA', '#B89B7A', '#4A6B5D']
+      }
+    ];
+
+    const ALL_CATEGORIES = [
+      'All',
+      'Kitchen & Pantry',
+      'Living Room',
+      'Bedroom & Closet',
+      'Bathroom & Under-Sink',
+      'Entryway & Mudroom',
+      'Home Office & Study',
+      'Balcony & Patio',
+      'Laundry & Utility'
+    ];
+
+    const BUDGET_FILTERS = ['All', 'Free DIY', 'Under $25', 'Under $50'];
+
+    /**
+     * =========================================================================
+     * 2. REAL-PHOTO BEFORE & AFTER MAKEOVERS DATA
+     * =========================================================================
+     */
+    const BEFORE_AFTER_DATA = [
+      {
+        id: 'ba-1',
+        title: 'Cramped Kitchen → Airy Decanted Pantry',
+        badge: 'Kitchen Makeover',
+        beforeImg: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
+        afterImg: 'https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80',
+        takeaways: [
+          'Cleared 70% of countertop clutter onto vertical floating shelves.',
+          'Swapped mismatched food packaging for uniform clear canisters.',
+          'Added warm under-cabinet lighting to brighten deep shadow zones.'
+        ]
+      },
+      {
+        id: 'ba-2',
+        title: 'Boxy Living Room → Sunlit Organic Lounge',
+        badge: 'Living Room',
+        beforeImg: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+        afterImg: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
+        takeaways: [
+          'Replaced heavy dark seating with raised-leg furniture to reveal floor space.',
+          'Anchored the room with a properly scaled warm neutral area rug.',
+          'Used high-hung linen drapes to visually lift ceiling height.'
+        ]
+      },
+      {
+        id: 'ba-3',
+        title: 'Tight Bedroom → Calm Floating Sanctuary',
+        badge: 'Small Bedroom',
+        beforeImg: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=800&q=80',
+        afterImg: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=800&q=80',
+        takeaways: [
+          'Swapped bulky bedside tables for slim floating ledges & warm sconces.',
+          'Shifted off-season linens into lidded under-bed rolling drawers.',
+          'Layered oatmeal cream and sage tones for a restful boutique finish.'
+        ]
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. SWITCHABLE GLOWING HOTSPOT ROOMS DATA (2 ROOMS × 5 SECRETS)
+     * =========================================================================
+     */
+    const HOTSPOT_ROOMS = {
+      kitchen: {
+        title: 'Small Kitchen Studio',
+        imageUrl: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80',
+        hotspots: [
+          {
+            id: 'k1', x: '26%', y: '28%',
+            title: '1. Full-Height Upper Cabinets',
+            rule: 'Take storage all the way to the ceiling to eliminate dust-catching dead gaps.',
+            detail: 'Storing seasonal platters and extra paper goods on the top 14 inches frees up lower eye-level shelves for daily dishes.'
+          },
+          {
+            id: 'k2', x: '52%', y: '44%',
+            title: '2. Clear Backsplash Zone',
+            rule: 'Leave at least 60% of your backsplash completely open.',
+            detail: 'Keeping walls visually calm reflects under-cabinet light and makes a narrow galley kitchen feel twice as wide.'
+          },
+          {
+            id: 'k3', x: '74%', y: '56%',
+            title: '3. Tray-Grouped Counter Essentials',
+            rule: 'Corral olive oil, salt, and daily tools onto one wooden board.',
+            detail: 'Grouping small items on a tray tricks the eye into reading one intentional anchor instead of scattered counter clutter.'
+          },
+          {
+            id: 'k4', x: '38%', y: '72%',
+            title: '4. Deep Pull-Out Base Drawers',
+            rule: 'Use vertical dividers inside lower cabinets for pans and lids.',
+            detail: 'Standing baking sheets and skillets upright like books stops noisy stacked-pan avalanches.'
+          },
+          {
+            id: 'k5', x: '84%', y: '34%',
+            title: '5. Warm Layered Task Lighting',
+            rule: 'Pair soft 2700K pendants with hidden under-shelf LED strips.',
+            detail: 'Eliminating dark corner shadows immediately makes compact kitchens feel brighter, cleaner, and more expansive.'
+          }
+        ]
+      },
+      living: {
+        title: 'Cozy Living Sanctuary',
+        imageUrl: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80',
+        hotspots: [
+          {
+            id: 'l1', x: '22%', y: '30%',
+            title: '1. High-Hung Floor-Length Drapes',
+            rule: 'Mount curtain rods 5 inches above the window frame and 8 inches wider.',
+            detail: 'This classic designer trick exposes 100% of the window glass for maximum daylight and stretches ceiling height.'
+          },
+          {
+            id: 'l2', x: '48%', y: '62%',
+            title: '2. Raised-Leg Sofa Profile',
+            rule: 'Choose seating with visible 5-inch tapered legs.',
+            detail: 'Seeing continuous floor beneath your sofa prevents visual heaviness in apartments under 500 sq ft.'
+          },
+          {
+            id: 'l3', x: '64%', y: '78%',
+            title: '3. Properly Scaled Area Rug',
+            rule: 'Rest at least the front legs of every seat on the rug.',
+            detail: 'A tiny postage-stamp rug shrinks a room—a generous 6×9 or 8×10 rug pulls the whole seating zone together.'
+          },
+          {
+            id: 'l4', x: '78%', y: '36%',
+            title: '4. Vertical Wall Focal Point',
+            rule: 'Hang oversized art or a tall mirror instead of lots of tiny trinkets.',
+            detail: 'One large-scale piece calms a small room and adds depth without visual clutter.'
+          },
+          {
+            id: 'l5', x: '32%', y: '76%',
+            title: '5. Multi-Purpose Accent Table',
+            rule: 'Pick nesting tables or a storage ottoman that adapts on demand.',
+            detail: 'Pull out the nested table when guests visit, then tuck it away to keep walkways effortlessly open.'
+          }
+        ]
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 4. 4-STEP FIX QUIZ DATA
+     * =========================================================================
+     */
+    const QUIZ_STEPS = [
+      {
+        key: 'room',
+        question: 'Which room needs a makeover first?',
+        subtitle: 'We’ll pull matching blueprints and exact layout tips for this space.',
+        options: [
+          { value: 'Kitchen & Pantry', icon: '🍳', desc: 'Tight counters, overflowing pantry' },
+          { value: 'Living Room', icon: '🛋️', desc: 'Cramped seating, visual clutter' },
+          { value: 'Bedroom & Closet', icon: '🛏️', desc: 'Tiny closet, tight walkways' },
+          { value: 'Bathroom & Under-Sink', icon: '🌿', desc: 'Small vanity, towel overflow' },
+          { value: 'Entryway & Mudroom', icon: '🚪', desc: 'Shoe piles, missing drop-zone' },
+          { value: 'Home Office & Study', icon: '💻', desc: 'Cords, small desk, zero focus' }
+        ]
+      },
+      {
+        key: 'problem',
+        question: 'What is your biggest frustration right now?',
+        subtitle: 'Pick the #1 issue you want to solve first.',
+        options: [
+          { value: 'Zero Storage', icon: '📦', desc: 'Nowhere to put daily essentials' },
+          { value: 'Looks Cluttered', icon: '🧺', desc: 'Too many small things out in the open' },
+          { value: 'Feels Cramped', icon: '📐', desc: 'Furniture feels squeezed together' },
+          { value: 'Dark & Boring', icon: '☀️', desc: 'Lacks warmth, light, and personality' }
+        ]
+      },
+      {
+        key: 'vibe',
+        question: 'Pick your dream aesthetic vibe',
+        subtitle: 'We’ll generate a custom 3-color paint palette to match.',
+        options: [
+          { value: 'Warm Minimalist', icon: '🏺', desc: 'Cream walls, terracotta & warm oak' },
+          { value: 'Cozy Japandi', icon: '🎋', desc: 'Muted sage, oat linen & calm lines' },
+          { value: 'Modern Organic', icon: '🪴', desc: 'Soft plaster, woven textures & greenery' },
+          { value: 'Budget Chic', icon: '✨', desc: 'Crisp white, brass touches & smart DIYs' }
+        ]
+      },
+      {
+        key: 'budget',
+        question: 'What is your budget & renter status?',
+        subtitle: 'So we only recommend doable, stress-free upgrades.',
+        options: [
+          { value: 'Renter-Friendly Under $25', icon: '🔑', desc: '100% no-drill & super budget-friendly' },
+          { value: 'Budget Under $50', icon: '💡', desc: 'High-impact organizers & cozy lighting' },
+          { value: 'Full Weekend Refresh', icon: '🛠️', desc: 'Ready for shelves, paint & bigger upgrades' }
+        ]
+      }
+    ];
+
+    const QUIZ_PALETTES = {
+      'Warm Minimalist': [
+        { role: 'Wall', name: 'Alabaster Cream', hex: '#FAF8F5' },
+        { role: 'Trim', name: 'Warm Sand', hex: '#EAE4DC' },
+        { role: 'Accent', name: 'Terracotta Clay', hex: '#C85A32' }
+      ],
+      'Cozy Japandi': [
+        { role: 'Wall', name: 'Soft Oat', hex: '#F2ECE4' },
+        { role: 'Trim', name: 'Warm Birch', hex: '#D8C7B2' },
+        { role: 'Accent', name: 'Muted Sage', hex: '#4A6B5D' }
+      ],
+      'Modern Organic': [
+        { role: 'Wall', name: 'Plaster Mist', hex: '#EFEAE1' },
+        { role: 'Trim', name: 'Crisp Linen', hex: '#FFFFFF' },
+        { role: 'Accent', name: 'Olive Moss', hex: '#5A6D53' }
+      ],
+      'Budget Chic': [
+        { role: 'Wall', name: 'Sunlit White', hex: '#FAF9F6' },
+        { role: 'Trim', name: 'Soft Greige', hex: '#DDD6CC' },
+        { role: 'Accent', name: 'Warm Brass', hex: '#C2955B' }
+      ]
+    };
+
+    /**
+     * =========================================================================
+     * 5. TOOLS DATA (DECLUTTER SPRINTS & PAINT PALETTE MATCHER)
+     * =========================================================================
+     */
+    const SPRINT_PRESETS = {
+      kitchen: {
+        label: 'Kitchen Counter', emoji: '☕',
+        tasks: [
+          'Clear every piece of mail, keys, and non-kitchen clutter immediately.',
+          'Load stray mugs and dishes straight into the sink or dishwasher.',
+          'Tuck away any small appliance you haven’t used in the last 48 hours.',
+          'Corral oil, salt, and dish soap onto one compact tray or cutting board.',
+          'Spray and wipe the entire cleared counter surface corner to corner.',
+          'Hang a fresh folded dish towel to lock in the crisp reset.'
+        ]
+      },
+      closet: {
+        label: 'Closet', emoji: '🧥',
+        tasks: [
+          'Pull 5 items you never wear and drop them straight into a donate bag.',
+          'Pick up loose shoes off the floor and align them in one neat row.',
+          'Remove empty wire or broken hangers from the hanging rod.',
+          'Button or zip bulky jackets so they hang flat and slim.',
+          'Group hanging shirts quickly from shortest to longest.',
+          'Step back and enjoy the instant extra breathing room.'
+        ]
+      },
+      desk: {
+        label: 'Desk', emoji: '💻',
+        tasks: [
+          'Toss old receipts, dead pens, and outdated sticky notes.',
+          'Remove empty mugs, water bottles, and snack wrappers.',
+          'Stack loose papers into one neat "To Action" folder.',
+          'Tuck stray charging cords behind the back edge of the desk.',
+          'Wipe down your keyboard, screen, and desk surface with a microfiber cloth.',
+          'Leave only 3 calm items on top: laptop, lamp, and notebook.'
+        ]
+      },
+      bathroom: {
+        label: 'Bathroom', emoji: '🌿',
+        tasks: [
+          'Toss empty shampoo bottles, dried tubes, and expired samples.',
+          'Clear every non-daily bottle off the sink rim and tub ledge.',
+          'Wipe the mirror, faucet, and vanity top in one quick pass.',
+          'Roll 2–3 fresh hand towels neatly in a basket or on a shelf.',
+          'Group daily skincare into one small tray or cabinet bin.',
+          'Empty the tiny trash bin and replace the liner.'
+        ]
+      }
+    };
+
+    const PAINT_MATCHER_DATA = [
+      {
+        id: 'warm-cream', name: 'Warm Cream',
+        wall: { role: 'Wall', name: 'Alabaster Cream', hex: '#F5EFE6' },
+        trim: { role: 'Trim', name: 'Pure Chalk', hex: '#FFFFFF' },
+        accent: { role: 'Accent', name: 'Terracotta', hex: '#C85A32' },
+        wood: { role: 'Wood Tone', name: 'Honey Oak', hex: '#C9A173' },
+        advice: 'Ideal for North-facing or small apartments: warm cream undertones cancel out cool gray shadows so tight rooms always feel sunlit.'
+      },
+      {
+        id: 'sage-green', name: 'Sage Green',
+        wall: { role: 'Wall', name: 'Whisper Sage', hex: '#DDE5DF' },
+        trim: { role: 'Trim', name: 'Warm White', hex: '#FAF8F5' },
+        accent: { role: 'Accent', name: 'Deep Forest', hex: '#4A6B5D' },
+        wood: { role: 'Wood Tone', name: 'Natural Birch', hex: '#D4B896' },
+        advice: 'Cool-neutral sage visually recedes, making close bedroom or bathroom walls feel noticeably farther apart and spa-like.'
+      },
+      {
+        id: 'soft-greige', name: 'Soft Greige',
+        wall: { role: 'Wall', name: 'Oatmeal Greige', hex: '#E6DFD5' },
+        trim: { role: 'Trim', name: 'Crisp White', hex: '#FFFFFF' },
+        accent: { role: 'Accent', name: 'Warm Clay', hex: '#B86A4B' },
+        wood: { role: 'Wood Tone', name: 'Smoked Walnut', hex: '#8A6B52' },
+        advice: 'The ultimate renter-friendly neutral: pairs effortlessly with both cool stone tiles and warm wood floors.'
+      },
+      {
+        id: 'terracotta-accent', name: 'Terracotta Accent',
+        wall: { role: 'Wall', name: 'Blush Plaster', hex: '#EEDFD5' },
+        trim: { role: 'Trim', name: 'Cream Linen', hex: '#FAF7F2' },
+        accent: { role: 'Accent', name: 'Spiced Terracotta', hex: '#C85A32' },
+        wood: { role: 'Wood Tone', name: 'Warm Teak', hex: '#B07D54' },
+        advice: 'Glows warmly under 2700K evening lamps—perfect for cozy living rooms, dining corners, and painted studio arches.'
+      },
+      {
+        id: 'charcoal-mood', name: 'Charcoal Mood',
+        wall: { role: 'Wall', name: 'Soft Charcoal', hex: '#383532' },
+        trim: { role: 'Trim', name: 'Warm Alabaster', hex: '#F4EFE8' },
+        accent: { role: 'Accent', name: 'Warm Rust', hex: '#C85A32' },
+        wood: { role: 'Wood Tone', name: 'Light Ash', hex: '#D6BE9E' },
+        advice: 'Color-drenching a tiny powder room or home office in soft charcoal blurs wall corners and creates dramatic boutique depth.'
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 6. APP STATE & SAFE LOCALSTORAGE
+     * =========================================================================
+     */
+    const KEYS = {
+      saved: 'havenly_saved_v1',
+      tried: 'havenly_tried_v1',
+      steps: 'havenly_steps_v1',
+      hotspots: 'havenly_hotspots_v1',
+      sprints: 'havenly_sprints_v1',
+      theme: 'havenly_theme_v1'
+    };
+
+    function loadStore(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) { return fallback; }
+    }
+
+    function saveStore(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    const state = {
+      activeTab: 'explore',
+      category: 'All',
+      budget: 'All',
+      renterOnly: false,
+      viewMode: 'grid',
+      search: '',
+      savedIds: loadStore(KEYS.saved, []),
+      triedIds: loadStore(KEYS.tried, []),
+      checkedSteps: loadStore(KEYS.steps, {}),
+      savedFilter: 'all',
+      hotspotRoom: 'kitchen',
+      discoveredHotspots: loadStore(KEYS.hotspots, { kitchen: [], living: [] }),
+      activeHotspotId: null,
+      quizStep: 0,
+      quizAnswers: { room: '', problem: '', vibe: '', budget: '' },
+      toolSubTab: 'sprint',
+      sprintPreset: 'kitchen',
+      sprintChecks: loadStore(KEYS.sprints, {}),
+      timerSeconds: 600,
+      timerRunning: false,
+      timerInterval: null,
+      paintMood: 'warm-cream'
+    };
+
+    /**
+     * =========================================================================
+     * 7. UTILITY HELPERS: TOAST, CLIPBOARD, THEME, SURPRISE ME
+     * =========================================================================
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const wrap = document.getElementById('toast-wrap');
+      const msg = document.getElementById('toast-msg');
+      msg.textContent = message;
+      wrap.classList.remove('opacity-0', '-translate-y-2');
+      wrap.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wrap.classList.add('opacity-0', '-translate-y-2');
+        wrap.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function copyText(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || `Copied: ${text}`);
+      } catch (e) {
+        showToast(`Code: ${text}`);
+      }
+    }
+
+    function applyTheme(mode) {
+      const html = document.documentElement;
+      const isDark = mode === 'dark';
+      html.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('theme-icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const next = isDark ? 'light' : 'dark';
+      applyTheme(next);
+      saveStore(KEYS.theme, next);
+      showToast(next === 'dark' ? 'Warm Dark Mode ON' : 'Alabaster Light Mode ON');
+    }
+
+    function openSurpriseIdea() {
+      const randomIdea = IDEAS_DATA[Math.floor(Math.random() * IDEAS_DATA.length)];
+      openBlueprintModal(randomIdea.id);
+    }
+
+    /**
+     * =========================================================================
+     * 8. TAB NAVIGATION
+     * =========================================================================
+     */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-view').forEach((el) => el.classList.add('hidden'));
+      const activeSection = document.getElementById(`tab-${tabName}`);
+      if (activeSection) activeSection.classList.remove('hidden');
+
+      // Update Desktop Nav
+      document.querySelectorAll('.desktop-nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = `desktop-nav-btn px-4 py-1.5 rounded-full text-xs transition flex items-center gap-1.5 ${
+          active
+            ? 'bg-surface dark:bg-terracotta text-charcoal dark:text-white font-bold shadow-sm'
+            : 'text-muted dark:text-darkMuted hover:text-charcoal dark:hover:text-white font-semibold'
+        }`;
+      });
+
+      // Update Mobile Bottom Nav
+      document.querySelectorAll('.mobile-nav-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.classList.toggle('text-terracotta', active);
+        btn.classList.toggle('text-muted', !active);
+        btn.classList.toggle('dark:text-darkMuted', !active);
+      });
+
+      if (tabName === 'saved') renderSavedTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * =========================================================================
+     * 9. TAB 1: EXPLORE FEED, FILTERS & FULL BLUEPRINT MODAL
+     * =========================================================================
+     */
+    function renderExploreControls() {
+      // Category Pills with dynamic counts
+      const catWrap = document.getElementById('category-pills');
+      catWrap.innerHTML = ALL_CATEGORIES.map((cat) => {
+        const count = cat === 'All' ? IDEAS_DATA.length : IDEAS_DATA.filter((i) => i.category === cat).length;
+        const active = state.category === cat;
+        return `
+          <button
+            type="button"
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-3.5 py-2 rounded-full text-xs font-bold transition active:scale-95 flex items-center gap-1.5 ${
+              active
+                ? 'bg-charcoal dark:bg-terracotta text-alabaster shadow-sm'
+                : 'bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder text-muted dark:text-darkMuted hover:border-terracotta'
+            }"
+          >
+            <span>${cat}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-sand dark:bg-darkBorder text-muted dark:text-darkMuted'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Budget Pills
+      const budWrap = document.getElementById('budget-filter-pills');
+      budWrap.innerHTML = BUDGET_FILTERS.map((b) => {
+        const active = state.budget === b;
+        return `
+          <button
+            type="button"
+            onclick="selectBudget('${b}')"
+            class="px-3 py-1.5 rounded-full text-xs font-semibold border transition active:scale-95 ${
+              active
+                ? 'bg-terracotta text-white border-terracotta'
+                : 'bg-surface dark:bg-darkSurface border-borderSoft dark:border-darkBorder text-muted dark:text-darkMuted hover:border-terracotta'
+            }"
+          >${b}</button>
+        `;
+      }).join('');
+
+      // Renter Toggle
+      const rBtn = document.getElementById('renter-toggle-btn');
+      rBtn.className = `ml-1 px-3 py-1.5 rounded-full text-xs font-semibold border transition active:scale-95 ${
+        state.renterOnly
+          ? 'bg-sage text-white border-sage'
+          : 'bg-surface dark:bg-darkSurface border-borderSoft dark:border-darkBorder text-muted dark:text-darkMuted hover:border-sage'
+      }`;
+
+      // Grid / List Switcher
+      const gBtn = document.getElementById('view-grid-btn');
+      const lBtn = document.getElementById('view-list-btn');
+      gBtn.className = `px-2.5 py-1 rounded-lg text-xs transition ${state.viewMode === 'grid' ? 'bg-surface dark:bg-darkBorder font-bold shadow-sm' : 'text-muted dark:text-darkMuted font-semibold'}`;
+      lBtn.className = `px-2.5 py-1 rounded-lg text-xs transition ${state.viewMode === 'list' ? 'bg-surface dark:bg-darkBorder font-bold shadow-sm' : 'text-muted dark:text-darkMuted font-semibold'}`;
+    }
+
+    function selectCategory(cat) { state.category = cat; renderExploreControls(); renderIdeasFeed(); }
+    function selectBudget(b) { state.budget = b; renderExploreControls(); renderIdeasFeed(); }
+    function toggleRenterFilter() { state.renterOnly = !state.renterOnly; renderExploreControls(); renderIdeasFeed(); }
+    function setViewMode(mode) { state.viewMode = mode; renderExploreControls(); renderIdeasFeed(); }
+    function clearSearch() {
+      document.getElementById('explore-search').value = '';
+      state.search = '';
+      document.getElementById('clear-search-btn').classList.add('hidden');
+      renderIdeasFeed();
+    }
+
+    function buildIdeaCard(idea, isListView) {
+      const isSaved = state.savedIds.includes(idea.id);
+      const isTried = state.triedIds.includes(idea.id);
+      const fallbackUrl = `https://placehold.co/800x600/EAE4DC/4A6B5D?text=${encodeURIComponent(idea.category)}`;
+
+      if (isListView) {
+        return `
+          <article onclick="openBlueprintModal('${idea.id}')" class="cursor-pointer rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder overflow-hidden shadow-editorial hover:shadow-editorialHover hover:-translate-y-0.5 transition flex flex-col sm:flex-row">
+            <div class="relative sm:w-56 md:w-64 h-48 sm:h-auto shrink-0 overflow-hidden bg-sand dark:bg-darkBg">
+              <img src="${idea.imageUrl}" alt="${idea.title}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" class="w-full h-full object-cover img-fade hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[10px] font-bold backdrop-blur-sm">${idea.spaceSaved}</span>
+              <button type="button" onclick="event.stopPropagation(); toggleSave('${idea.id}')" aria-label="Save idea" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/90 dark:bg-darkSurface/90 flex items-center justify-center shadow-sm active:scale-90 transition">
+                <svg class="w-4 h-4 ${isSaved ? 'text-terracotta fill-terracotta' : 'text-charcoal dark:text-darkText fill-none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </button>
+            </div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-sand dark:bg-darkBorder text-[10px] font-bold">${idea.category}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-terracotta/10 text-terracotta text-[10px] font-bold">${idea.budgetTag}</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sageLight dark:bg-sage/20 text-sage dark:text-emerald-300 text-[10px] font-bold">${idea.timeTag}</span>
+                  ${isTried ? `<span class="px-2.5 py-0.5 rounded-full bg-sage text-white text-[10px] font-bold">✓ Tried It</span>` : ''}
+                </div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold leading-snug">${idea.title}</h3>
+                <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1.5 leading-relaxed">${idea.shortSummary}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-borderSoft dark:border-darkBorder flex items-center justify-between">
+                <div class="flex items-center gap-1">
+                  ${idea.colorPalette.map((hex) => `<span class="w-4 h-4 rounded-full border border-black/10" style="background-color:${hex}"></span>`).join('')}
+                </div>
+                <span class="text-xs font-bold text-terracotta">View Blueprint →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // Grid View Card
+      return `
+        <article onclick="openBlueprintModal('${idea.id}')" class="cursor-pointer rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder overflow-hidden shadow-editorial hover:shadow-editorialHover hover:-translate-y-1 transition flex flex-col group">
+          <div class="relative aspect-[4/3] overflow-hidden bg-sand dark:bg-darkBg">
+            <img src="${idea.imageUrl}" alt="${idea.title}" loading="lazy" onerror="this.onerror=null;this.src='${fallbackUrl}';" class="w-full h-full object-cover img-fade group-hover:scale-105" />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/45 via-transparent to-transparent pointer-events-none"></div>
+            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-surface/95 dark:bg-darkSurface/95 text-[10px] font-bold shadow-sm">${idea.budgetTag}</span>
+            <button type="button" onclick="event.stopPropagation(); toggleSave('${idea.id}')" aria-label="Save idea" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-surface/95 dark:bg-darkSurface/95 flex items-center justify-center shadow-sm active:scale-90 transition">
+              <svg class="w-4 h-4 ${isSaved ? 'text-terracotta fill-terracotta' : 'text-charcoal dark:text-darkText fill-none'}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1">
+              <span class="px-2 py-0.5 rounded-full bg-charcoal/75 text-white text-[10px] font-bold backdrop-blur-sm truncate">${idea.spaceSaved}</span>
+              ${isTried ? `<span class="px-2 py-0.5 rounded-full bg-sage text-white text-[10px] font-bold">✓ Tried</span>` : ''}
+            </div>
+          </div>
+          <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-sage dark:text-emerald-300 mb-1 truncate">${idea.category}</p>
+              <h3 class="font-serif text-sm sm:text-base font-bold leading-snug group-hover:text-terracotta transition line-clamp-2">${idea.title}</h3>
+              <p class="text-xs text-muted dark:text-darkMuted mt-1.5 line-clamp-2 hidden sm:block">${idea.shortSummary}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-borderSoft dark:border-darkBorder flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-muted dark:text-darkMuted">${idea.timeTag}</span>
+              <span class="font-bold text-terracotta">Open →</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildNativeAdCard(slotIndex) {
+      return `
+        <div class="col-span-full rounded-3xl bg-sand/70 dark:bg-darkSurface border border-dashed border-borderSoft dark:border-darkBorder p-4 text-center">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-widest text-muted/70 dark:text-darkMuted mb-2 px-1">
+            <span>Sponsored Recommendation</span>
+            <span>Native Slot #${slotIndex}</span>
+          </div>
+          <div class="min-h-[96px] rounded-2xl bg-surface dark:bg-darkBg/60 border border-borderSoft dark:border-darkBorder flex items-center justify-center px-4">
+            <!-- PASTE ADSTERRA NATIVE BANNER CODE HERE -->
+            <span class="text-xs font-medium text-muted dark:text-darkMuted">Adsterra Native Banner Slot (Blends with Ideas Feed)</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderIdeasFeed() {
+      const feed = document.getElementById('ideas-feed');
+      const countEl = document.getElementById('explore-count');
+      const q = state.search.trim().toLowerCase();
+
+      const filtered = IDEAS_DATA.filter((item) => {
+        const matchCat = state.category === 'All' || item.category === state.category;
+        const matchBud = state.budget === 'All' || item.budgetTag === state.budget;
+        const matchRent = !state.renterOnly || item.renterFriendly;
+        const matchQ = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.shortSummary.toLowerCase().includes(q) ||
+          item.budgetTag.toLowerCase().includes(q);
+        return matchCat && matchBud && matchRent && matchQ;
+      });
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'idea' : 'ideas'}`;
+
+      if (filtered.length === 0) {
+        feed.className = '';
+        feed.innerHTML = `
+          <div class="rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-10 text-center">
+            <p class="font-serif text-xl font-bold">No matching ideas found</p>
+            <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1 mb-5">Try clearing your budget filter or searching a different room.</p>
+            <button type="button" onclick="state.category='All'; state.budget='All'; state.renterOnly=false; clearSearch(); renderExploreControls();" class="px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-bold">
+              Reset All Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const isList = state.viewMode === 'list';
+      feed.className = isList
+        ? 'space-y-4'
+        : 'grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5';
+
+      // Responsive Native Ad frequency: every 4th card on mobile (<1024px), every 6th card on desktop
+      const adFrequency = window.innerWidth >= 1024 ? 6 : 4;
+      let html = '';
+      let slotCounter = 0;
+
+      filtered.forEach((idea, idx) => {
+        html += buildIdeaCard(idea, isList);
+        if ((idx + 1) % adFrequency === 0 && idx + 1 < filtered.length) {
+          slotCounter += 1;
+          html += buildNativeAdCard(slotCounter);
+        }
+      });
+
+      feed.innerHTML = html;
+    }
+
+    function openBlueprintModal(ideaId) {
+      const idea = IDEAS_DATA.find((i) => i.id === ideaId);
+      if (!idea) return;
+
+      const isSaved = state.savedIds.includes(idea.id);
+      const isTried = state.triedIds.includes(idea.id);
+      const doneSteps = state.checkedSteps[idea.id] || [];
+      const fallbackUrl = `https://placehold.co/800x600/EAE4DC/4A6B5D?text=${encodeURIComponent(idea.category)}`;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="relative rounded-2xl overflow-hidden aspect-[16/10] bg-sand dark:bg-darkBg">
+          <img src="${idea.imageUrl}" alt="${idea.title}" onerror="this.onerror=null;this.src='${fallbackUrl}';" class="w-full h-full object-cover" />
+          <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-charcoal/80 text-white text-xs font-bold backdrop-blur-sm">✨ ${idea.spaceSaved}</span>
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-1.5 mb-2">
+            <span class="px-2.5 py-1 rounded-full bg-sand dark:bg-darkBorder text-[11px] font-bold">${idea.category}</span>
+            <span class="px-2.5 py-1 rounded-full bg-terracotta/10 text-terracotta text-[11px] font-bold">${idea.budgetTag}</span>
+            <span class="px-2.5 py-1 rounded-full bg-sageLight dark:bg-sage/20 text-sage dark:text-emerald-300 text-[11px] font-bold">${idea.timeTag}</span>
+            ${idea.renterFriendly ? `<span class="px-2.5 py-1 rounded-full bg-sand dark:bg-darkBorder text-[11px] font-bold">🔑 Renter-Friendly</span>` : ''}
+          </div>
+          <h2 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold leading-snug">${idea.title}</h2>
+          <p class="text-sm text-muted dark:text-darkMuted mt-1.5 leading-relaxed">${idea.shortSummary}</p>
+        </div>
+
+        <!-- Checkable Step-by-Step Checklist -->
+        <div>
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-muted dark:text-darkMuted">Step-by-Step Makeover Checklist</h3>
+            <span class="text-[11px] font-bold text-sage dark:text-emerald-300">${doneSteps.length}/4 Done</span>
+          </div>
+          <div class="space-y-2">
+            ${idea.detailedSteps.map((step, i) => {
+              const checked = doneSteps.includes(i);
+              return `
+                <label class="flex items-start gap-3 p-3 rounded-2xl border cursor-pointer transition ${
+                  checked
+                    ? 'bg-sageLight/60 dark:bg-sage/20 border-sage/40'
+                    : 'bg-alabaster dark:bg-darkBg border-borderSoft dark:border-darkBorder'
+                }">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleBlueprintStep('${idea.id}', ${i})" class="mt-0.5 w-4 h-4 accent-[#4A6B5D] shrink-0 cursor-pointer" />
+                  <span class="text-xs sm:text-sm leading-relaxed ${checked ? 'line-through text-muted dark:text-darkMuted' : ''}">${step}</span>
+                </label>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <!-- Pro Designer Tip -->
+        <div class="rounded-2xl bg-sageLight dark:bg-sage/20 border border-sage/30 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-sage dark:text-emerald-300 mb-1">✦ Pro Designer Tip</p>
+          <p class="text-xs sm:text-sm leading-relaxed">${idea.proDesignerTip}</p>
+        </div>
+
+        <!-- Copyable Color Palette -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-muted dark:text-darkMuted">Curated Color Palette</h3>
+            <span class="text-[11px] text-muted dark:text-darkMuted">Tap to copy hex</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            ${idea.colorPalette.map((hex) => `
+              <button type="button" onclick="copyText('${hex}', 'Hex code ${hex} copied!')" class="rounded-2xl border border-borderSoft dark:border-darkBorder bg-alabaster dark:bg-darkBg p-2 text-left hover:border-terracotta active:scale-95 transition">
+                <div class="w-full h-10 rounded-xl border border-black/10 mb-1.5" style="background-color:${hex}"></div>
+                <p class="text-xs font-mono font-bold text-center">${hex}</p>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- ADSTERRA DISPLAY BANNER SLOT (Inside Blueprint Modal) -->
+        <div class="rounded-2xl bg-sand/70 dark:bg-darkBg border border-dashed border-borderSoft dark:border-darkBorder p-3 text-center">
+          <p class="text-[9px] font-bold uppercase tracking-widest text-muted/70 mb-1.5">Sponsored</p>
+          <div class="min-h-[76px] rounded-xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder flex items-center justify-center px-3">
+            <!-- PASTE ADSTERRA MODAL DISPLAY BANNER CODE HERE -->
+            <span class="text-[11px] text-muted dark:text-darkMuted">Adsterra Modal Display Banner (320×50 / 300×250)</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Save, Tried It, Share -->
+        <div class="grid grid-cols-3 gap-2.5 pt-1 pb-3">
+          <button type="button" onclick="toggleSave('${idea.id}', true)" class="py-3 px-2 rounded-2xl text-xs font-bold border transition active:scale-95 ${isSaved ? 'bg-terracotta text-white border-terracotta' : 'bg-alabaster dark:bg-darkBg border-borderSoft dark:border-darkBorder'}">
+            ${isSaved ? '♥ Saved' : '♡ Save'}
+          </button>
+          <button type="button" onclick="toggleTried('${idea.id}', true)" class="py-3 px-2 rounded-2xl text-xs font-bold border transition active:scale-95 ${isTried ? 'bg-sage text-white border-sage' : 'bg-alabaster dark:bg-darkBg border-borderSoft dark:border-darkBorder'}">
+            ${isTried ? '✓ Tried It' : '○ Tried It'}
+          </button>
+          <button type="button" onclick="copyText('${idea.title} — ${idea.shortSummary}', 'Idea summary copied!')" class="py-3 px-2 rounded-2xl text-xs font-bold bg-sand dark:bg-darkBorder transition active:scale-95">
+            ↗ Share
+          </button>
+        </div>
+      `;
+
+      document.getElementById('blueprint-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBlueprintModal() {
+      document.getElementById('blueprint-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function toggleBlueprintStep(ideaId, stepIdx) {
+      const list = state.checkedSteps[ideaId] || [];
+      const pos = list.indexOf(stepIdx);
+      if (pos > -1) list.splice(pos, 1);
+      else list.push(stepIdx);
+      state.checkedSteps[ideaId] = list;
+      saveStore(KEYS.steps, state.checkedSteps);
+      openBlueprintModal(ideaId);
+    }
+
+    function toggleSave(ideaId, refreshModal = false) {
+      const idx = state.savedIds.indexOf(ideaId);
+      if (idx > -1) {
+        state.savedIds.splice(idx, 1);
+        showToast('Removed from Moodboard');
+      } else {
+        state.savedIds.push(ideaId);
+        showToast('Saved to Moodboard! ♥');
+      }
+      saveStore(KEYS.saved, state.savedIds);
+      updateSavedBadges();
+      renderIdeasFeed();
+      if (state.activeTab === 'saved') renderSavedTab();
+      if (refreshModal) openBlueprintModal(ideaId);
+    }
+
+    function toggleTried(ideaId, refreshModal = false) {
+      const idx = state.triedIds.indexOf(ideaId);
+      if (idx > -1) {
+        state.triedIds.splice(idx, 1);
+        showToast('Unmarked Tried It');
+      } else {
+        state.triedIds.push(ideaId);
+        if (!state.savedIds.includes(ideaId)) {
+          state.savedIds.push(ideaId);
+          saveStore(KEYS.saved, state.savedIds);
+        }
+        showToast('Awesome! Marked as Tried It ✓');
+      }
+      saveStore(KEYS.tried, state.triedIds);
+      updateSavedBadges();
+      renderIdeasFeed();
+      if (state.activeTab === 'saved') renderSavedTab();
+      if (refreshModal) openBlueprintModal(ideaId);
+    }
+
+    function updateSavedBadges() {
+      const count = state.savedIds.length;
+      const dBadge = document.getElementById('desktop-saved-badge');
+      const mBadge = document.getElementById('mobile-saved-badge');
+      if (dBadge) dBadge.textContent = count;
+      if (mBadge) {
+        mBadge.textContent = count;
+        mBadge.classList.toggle('hidden', count === 0);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. TAB 2: MAKEOVERS (BEFORE/AFTER SLIDERS + 2 HOTSPOT ROOMS)
+     * =========================================================================
+     */
+    function renderBeforeAfter() {
+      const grid = document.getElementById('before-after-grid');
+      grid.innerHTML = BEFORE_AFTER_DATA.map((m) => `
+        <div class="rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder overflow-hidden shadow-editorial flex flex-col">
+          <div class="px-4 pt-4 pb-3 flex items-center justify-between gap-2">
+            <h3 class="font-serif text-base sm:text-lg font-bold leading-snug">${m.title}</h3>
+            <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-sand dark:bg-darkBorder text-[10px] font-bold">${m.badge}</span>
+          </div>
+
+          <div class="relative w-full aspect-[4/3] overflow-hidden select-none bg-sand" style="touch-action: pan-y;">
+            <!-- AFTER Image -->
+            <img src="${m.afterImg}" alt="After makeover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x600/E8F0EC/4A6B5D?text=After+Makeover';" class="absolute inset-0 w-full h-full object-cover" />
+            <!-- BEFORE Image (Clipped + subtle dated/dim tone) -->
+            <div id="ba-clip-${m.id}" class="absolute inset-0 w-full h-full" style="clip-path: inset(0 50% 0 0);">
+              <img src="${m.beforeImg}" alt="Before makeover" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/800x600/D9D2C8/6B6560?text=Before+Makeover';" class="w-full h-full object-cover brightness-90 saturate-75" />
+            </div>
+
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-charcoal/80 text-white text-[10px] font-bold uppercase tracking-wider pointer-events-none">Before</span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-sage text-white text-[10px] font-bold uppercase tracking-wider pointer-events-none">After</span>
+
+            <div id="ba-handle-${m.id}" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-md pointer-events-none" style="left: 50%;">
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-terracotta text-white border-2 border-white shadow-lg flex items-center justify-center font-bold text-sm">⇄</div>
+            </div>
+
+            <input type="range" min="4" max="96" value="50" aria-label="Compare before and after" oninput="slideBeforeAfter('${m.id}', this.value)" class="ba-range absolute inset-0 w-full h-full z-10" />
+          </div>
+
+          <div class="p-4 flex-1">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-sage dark:text-emerald-300 mb-2">Key Transformations</p>
+            <ul class="space-y-1.5">
+              ${m.takeaways.map((t) => `<li class="flex items-start gap-2 text-xs leading-relaxed"><span class="text-terracotta font-bold">•</span><span>${t}</span></li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function slideBeforeAfter(id, val) {
+      const clip = document.getElementById(`ba-clip-${id}`);
+      const handle = document.getElementById(`ba-handle-${id}`);
+      if (clip) clip.style.clipPath = `inset(0 ${100 - Number(val)}% 0 0)`;
+      if (handle) handle.style.left = `${val}%`;
+    }
+
+    function selectHotspotRoom(roomKey) {
+      state.hotspotRoom = roomKey;
+      state.activeHotspotId = null;
+
+      const kBtn = document.getElementById('room-btn-kitchen');
+      const lBtn = document.getElementById('room-btn-living');
+      kBtn.className = `px-4 py-2 rounded-xl text-xs transition ${roomKey === 'kitchen' ? 'bg-surface dark:bg-terracotta font-bold shadow-sm' : 'text-muted dark:text-darkMuted font-semibold'}`;
+      lBtn.className = `px-4 py-2 rounded-xl text-xs transition ${roomKey === 'living' ? 'bg-surface dark:bg-terracotta font-bold shadow-sm' : 'text-muted dark:text-darkMuted font-semibold'}`;
+
+      renderHotspotRoom();
+    }
+
+    function renderHotspotRoom() {
+      const room = HOTSPOT_ROOMS[state.hotspotRoom];
+      const discovered = state.discoveredHotspots[state.hotspotRoom] || [];
+
+      document.getElementById('hotspot-room-title').textContent = room.title;
+      document.getElementById('hotspot-room-img').src = room.imageUrl;
+
+      const pct = Math.round((discovered.length / room.hotspots.length) * 100);
+      document.getElementById('hotspot-progress-text').textContent = `Secrets Unlocked: ${discovered.length} / ${room.hotspots.length}`;
+      document.getElementById('hotspot-progress-bar').style.width = `${pct}%`;
+
+      document.getElementById('hotspot-dots-layer').innerHTML = room.hotspots.map((hs) => {
+        const isFound = discovered.includes(hs.id);
+        const isActive = state.activeHotspotId === hs.id;
+        return `
+          <button
+            type="button"
+            onclick="openHotspotSecret('${hs.id}')"
+            style="left:${hs.x}; top:${hs.y};"
+            aria-label="${hs.title}"
+            class="hotspot-pulse ${isFound ? 'hotspot-discovered' : ''} absolute -translate-x-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white font-bold text-base border-2 border-white shadow-lg transition-transform active:scale-90 ${
+              isActive ? 'scale-115 bg-charcoal ring-4 ring-terracotta/40' : isFound ? 'bg-sage' : 'bg-terracotta'
+            }"
+          >${isFound && !isActive ? '✓' : '+'}</button>
+        `;
+      }).join('');
+
+      const card = document.getElementById('hotspot-detail-card');
+      const activeHs = room.hotspots.find((h) => h.id === state.activeHotspotId);
+
+      if (!activeHs) {
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-full bg-terracotta/10 text-terracotta flex items-center justify-center font-bold text-lg shrink-0">+</span>
+            <div>
+              <h3 class="font-serif text-lg font-bold">Tap any glowing "+" marker</h3>
+              <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1 leading-relaxed">Uncover all 5 space-saving secrets hidden inside the ${room.title}.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="animate-fade space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full bg-sageLight dark:bg-sage/20 text-sage dark:text-emerald-300 text-[10px] font-bold uppercase">Secret Unlocked</span>
+              <span class="text-xs font-bold text-muted dark:text-darkMuted">${discovered.length} / 5</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold">${activeHs.title}</h3>
+            <div class="rounded-2xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder p-3.5">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-terracotta mb-1">Designer Rule</p>
+              <p class="text-xs sm:text-sm font-semibold leading-relaxed">${activeHs.rule}</p>
+            </div>
+            <p class="text-xs sm:text-sm text-muted dark:text-darkMuted leading-relaxed">${activeHs.detail}</p>
+          </div>
+        `;
+      }
+    }
+
+    function openHotspotSecret(hsId) {
+      state.activeHotspotId = hsId;
+      const list = state.discoveredHotspots[state.hotspotRoom] || [];
+      if (!list.includes(hsId)) {
+        list.push(hsId);
+        state.discoveredHotspots[state.hotspotRoom] = list;
+        saveStore(KEYS.hotspots, state.discoveredHotspots);
+        if (list.length === 5) showToast('All 5 Room Secrets Unlocked! ★');
+      }
+      renderHotspotRoom();
+    }
+
+    /**
+     * =========================================================================
+     * 11. TAB 3: 4-STEP FIX QUIZ
+     * =========================================================================
+     */
+    function renderQuizStep() {
+      document.getElementById('quiz-wizard').classList.remove('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+
+      const step = QUIZ_STEPS[state.quizStep];
+      document.getElementById('quiz-step-label').textContent = `Step ${state.quizStep + 1} of ${QUIZ_STEPS.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.quizStep + 1) / QUIZ_STEPS.length) * 100}%`;
+      document.getElementById('quiz-nav-footer').classList.toggle('hidden', state.quizStep === 0);
+
+      const currentVal = state.quizAnswers[step.key];
+      document.getElementById('quiz-question-area').innerHTML = `
+        <div class="animate-fade">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-snug">${step.question}</h2>
+          <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1 mb-5">${step.subtitle}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${step.options.map((opt) => {
+              const selected = currentVal === opt.value;
+              return `
+                <button type="button" onclick="selectQuizOption('${step.key}', '${opt.value}')" class="p-4 rounded-2xl border text-left flex items-start gap-3 transition active:scale-95 ${
+                  selected
+                    ? 'bg-terracotta/10 border-terracotta ring-2 ring-terracotta/25'
+                    : 'bg-alabaster dark:bg-darkBg border-borderSoft dark:border-darkBorder hover:border-terracotta'
+                }">
+                  <span class="text-2xl leading-none mt-0.5">${opt.icon}</span>
+                  <div>
+                    <p class="text-sm font-bold">${opt.value}</p>
+                    <p class="text-xs text-muted dark:text-darkMuted mt-0.5">${opt.desc}</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(key, val) {
+      state.quizAnswers[key] = val;
+      renderQuizStep();
+      setTimeout(() => {
+        if (state.quizStep < QUIZ_STEPS.length - 1) {
+          state.quizStep += 1;
+          renderQuizStep();
+        } else {
+          renderQuizResult();
+        }
+      }, 170);
+    }
+
+    function prevQuizStep() {
+      if (state.quizStep > 0) {
+        state.quizStep -= 1;
+        renderQuizStep();
+      }
+    }
+
+    function retakeQuiz() {
+      state.quizStep = 0;
+      state.quizAnswers = { room: '', problem: '', vibe: '', budget: '' };
+      renderQuizStep();
+    }
+
+    function renderQuizResult() {
+      document.getElementById('quiz-wizard').classList.add('hidden');
+      document.getElementById('quiz-result').classList.remove('hidden');
+
+      const { room, problem, vibe, budget } = state.quizAnswers;
+      const palette = QUIZ_PALETTES[vibe] || QUIZ_PALETTES['Warm Minimalist'];
+
+      // Dynamically filter matching ideas from IDEAS_DATA
+      let matches = IDEAS_DATA.filter((i) => i.category === room);
+      if (budget === 'Renter-Friendly Under $25') {
+        const strict = matches.filter((i) => i.renterFriendly);
+        if (strict.length) matches = strict;
+      }
+
+      const actionPlan = [
+        `Target your ${room} first: clear 60% of horizontal surfaces and shift everyday items onto vertical walls or slim rolling storage.`,
+        `Fix "${problem}": group small loose items into 2–3 matching neutral bins so your eye reads calm zones instead of clutter.`,
+        `Lock in your ${vibe} style (${budget}): repeat your 3 custom paint & textile tones across at least 3 corners of the room.`
+      ];
+
+      document.getElementById('quiz-result-body').innerHTML = `
+        <div class="rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-5 sm:p-7 shadow-editorial space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sageLight dark:bg-sage/20 text-sage dark:text-emerald-300 text-[11px] font-bold uppercase tracking-wider mb-2">Your Personalized Room Diagnosis</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">${vibe} Plan for Your ${room}</h2>
+            <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1">Tailored to solve <strong>${problem}</strong> • <strong>${budget}</strong></p>
+          </div>
+
+          <div class="space-y-2.5">
+            ${actionPlan.map((step, i) => `
+              <div class="rounded-2xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder p-4 flex items-start gap-3">
+                <span class="w-6 h-6 rounded-full bg-terracotta text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                <p class="text-xs sm:text-sm leading-relaxed">${step}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- 3-Color Paint Palette -->
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider">Custom 3-Color Paint Palette</h3>
+              <span class="text-[11px] text-muted dark:text-darkMuted">Tap swatch to copy hex</span>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              ${palette.map((sw) => `
+                <button type="button" onclick="copyText('${sw.hex}', 'Hex code ${sw.hex} copied!')" class="rounded-2xl border border-borderSoft dark:border-darkBorder bg-alabaster dark:bg-darkBg p-2.5 text-left hover:border-terracotta active:scale-95 transition">
+                  <div class="w-full h-12 rounded-xl border border-black/10 mb-2" style="background-color:${sw.hex}"></div>
+                  <p class="text-[10px] font-bold uppercase text-muted dark:text-darkMuted">${sw.role}</p>
+                  <p class="text-xs font-bold truncate">${sw.name}</p>
+                  <p class="text-[10px] font-mono text-muted dark:text-darkMuted">${sw.hex}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Dynamically Matched Ideas -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider mb-3">Matched Blueprints for Your ${room}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              ${matches.map((idea) => buildIdeaCard(idea, false)).join('')}
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-center">
+            <button type="button" onclick="retakeQuiz()" class="px-6 py-3 rounded-2xl bg-sand dark:bg-darkBorder text-xs font-bold hover:bg-terracotta hover:text-white transition active:scale-95">
+              ↺ Retake Room Quiz
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 12. TAB 4: TOOLS (SPRINT, CALCULATOR, PAINT MATCHER)
+     * =========================================================================
+     */
+    function switchToolSubTab(subTab) {
+      state.toolSubTab = subTab;
+      document.querySelectorAll('.tool-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById(`tool-panel-${subTab}`).classList.remove('hidden');
+
+      ['sprint', 'calc', 'paint'].forEach((k) => {
+        const btn = document.getElementById(`subtab-btn-${k}`);
+        const active = k === subTab;
+        btn.className = `py-2.5 px-2 rounded-xl text-xs transition text-center ${
+          active ? 'bg-surface dark:bg-terracotta font-bold shadow-sm' : 'text-muted dark:text-darkMuted font-semibold'
+        }`;
+      });
+    }
+
+    function renderSprintTool() {
+      document.getElementById('sprint-presets').innerHTML = Object.keys(SPRINT_PRESETS).map((k) => {
+        const p = SPRINT_PRESETS[k];
+        const active = state.sprintPreset === k;
+        return `
+          <button type="button" onclick="selectSprintPreset('${k}')" class="px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition active:scale-95 ${
+            active ? 'bg-charcoal dark:bg-terracotta text-alabaster border-transparent' : 'bg-alabaster dark:bg-darkBg border-borderSoft dark:border-darkBorder'
+          }">
+            <span>${p.emoji}</span><span class="truncate">${p.label}</span>
+          </button>
+        `;
+      }).join('');
+
+      const preset = SPRINT_PRESETS[state.sprintPreset];
+      const checked = state.sprintChecks[state.sprintPreset] || [];
+      const pct = Math.round((checked.length / preset.tasks.length) * 100);
+
+      document.getElementById('sprint-progress-label').textContent = `${checked.length} of ${preset.tasks.length} completed`;
+      document.getElementById('sprint-progress-pct').textContent = `${pct}%`;
+      document.getElementById('sprint-progress-bar').style.width = `${pct}%`;
+      document.getElementById('sprint-complete-banner').classList.toggle('hidden', checked.length < preset.tasks.length);
+
+      document.getElementById('sprint-checklist').innerHTML = preset.tasks.map((t, i) => {
+        const isDone = checked.includes(i);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${
+            isDone ? 'bg-sageLight/60 dark:bg-sage/20 border-sage/40' : 'bg-alabaster dark:bg-darkBg border-borderSoft dark:border-darkBorder'
+          }">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleSprintTask(${i})" class="mt-0.5 w-4 h-4 accent-[#4A6B5D] shrink-0 cursor-pointer" />
+            <span class="text-xs sm:text-sm leading-snug ${isDone ? 'line-through text-muted dark:text-darkMuted' : 'font-medium'}">${t}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function selectSprintPreset(k) { state.sprintPreset = k; renderSprintTool(); }
+    function toggleSprintTask(idx) {
+      const arr = state.sprintChecks[state.sprintPreset] || [];
+      const pos = arr.indexOf(idx);
+      if (pos > -1) arr.splice(pos, 1);
+      else arr.push(idx);
+      state.sprintChecks[state.sprintPreset] = arr;
+      saveStore(KEYS.sprints, state.sprintChecks);
+      renderSprintTool();
+      if (arr.length === SPRINT_PRESETS[state.sprintPreset].tasks.length) showToast('10-Min Sprint Completed! 🎉');
+    }
+    function clearSprintChecks() {
+      state.sprintChecks[state.sprintPreset] = [];
+      saveStore(KEYS.sprints, state.sprintChecks);
+      renderSprintTool();
+    }
+
+    function toggleSprintTimer() {
+      const btn = document.getElementById('timer-start-btn');
+      const disp = document.getElementById('sprint-timer-display');
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        btn.textContent = 'Resume Timer';
+        return;
+      }
+      if (state.timerSeconds <= 0) state.timerSeconds = 600;
+      state.timerRunning = true;
+      btn.textContent = 'Pause Timer';
+      state.timerInterval = setInterval(() => {
+        state.timerSeconds -= 1;
+        const m = Math.floor(state.timerSeconds / 60);
+        const s = state.timerSeconds % 60;
+        disp.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        if (state.timerSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          state.timerRunning = false;
+          btn.textContent = 'Start 10:00 Timer';
+          showToast('10 minutes up! Amazing reset!');
+        }
+      }, 1000);
+    }
+
+    function resetSprintTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRunning = false;
+      state.timerSeconds = 600;
+      document.getElementById('sprint-timer-display').textContent = '10:00';
+      document.getElementById('timer-start-btn').textContent = 'Start 10:00 Timer';
+    }
+
+    /* Tool B: Room Paint, Rug & Curtain Calculator */
+    function updateRoomCalculator() {
+      const w = Math.max(5, Math.min(45, parseFloat(document.getElementById('calc-width').value) || 11));
+      const l = Math.max(5, Math.min(45, parseFloat(document.getElementById('calc-length').value) || 13));
+      const h = Math.max(7, Math.min(16, parseFloat(document.getElementById('calc-height').value) || 8));
+
+      const shortSide = Math.min(w, l);
+      const longSide = Math.max(w, l);
+
+      // Rug Recommendation
+      let rug = "5' × 8'";
+      if (shortSide >= 11 && longSide >= 14) rug = "9' × 12'";
+      else if (shortSide >= 10 && longSide >= 12) rug = "8' × 10'";
+      else if (shortSide >= 8.5 && longSide >= 11) rug = "6' × 9'";
+      else if (shortSide < 7.5) rug = "4' × 6'";
+
+      // Curtain Rod Rule
+      const rodHeight = h >= 9 ? '6" above frame (96" panels)' : '4"–5" above frame (84" panels)';
+      const rodWidth = 'Window width + 16" to 20"';
+
+      // Paint Gallons for 2 Coats (350 sq ft per gallon, minus ~12% for door/window)
+      const wallArea = 2 * (w + l) * h * 0.88;
+      const gallons2Coats = Math.max(1, Math.ceil((wallArea * 2) / 350));
+
+      document.getElementById('calc-output-grid').innerHTML = `
+        <div class="rounded-2xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-muted dark:text-darkMuted">Recommended Rug Size</p>
+          <p class="font-serif text-2xl font-bold text-terracotta mt-1">${rug}</p>
+          <p class="text-xs text-muted dark:text-darkMuted mt-1">Leaves a clean 18-inch floor border around walls.</p>
+        </div>
+        <div class="rounded-2xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-muted dark:text-darkMuted">Curtain Rod Guide</p>
+          <p class="font-serif text-lg font-bold mt-1 leading-snug">${rodHeight}</p>
+          <p class="text-xs text-muted dark:text-darkMuted mt-1">Width: ${rodWidth}.</p>
+        </div>
+        <div class="rounded-2xl bg-alabaster dark:bg-darkBg border border-borderSoft dark:border-darkBorder p-4">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-muted dark:text-darkMuted">Paint Needed (2 Coats)</p>
+          <p class="font-serif text-2xl font-bold text-sage dark:text-emerald-300 mt-1">${gallons2Coats} ${gallons2Coats === 1 ? 'Gallon' : 'Gallons'}</p>
+          <p class="text-xs text-muted dark:text-darkMuted mt-1">Approx. ${Math.round(wallArea)} sq ft paintable wall area.</p>
+        </div>
+      `;
+    }
+
+    /* Tool C: Designer Paint Palette Matcher */
+    function renderPaintMatcher() {
+      document.getElementById('paint-base-buttons').innerHTML = PAINT_MATCHER_DATA.map((p) => {
+        const active = state.paintMood === p.id;
+        return `
+          <button type="button" onclick="state.paintMood='${p.id}'; renderPaintMatcher();" class="px-3.5 py-2 rounded-full border text-xs font-bold flex items-center gap-2 transition active:scale-95 ${
+            active ? 'bg-charcoal dark:bg-terracotta text-alabaster border-transparent' : 'bg-alabaster dark:bg-darkBg border-borderSoft dark:border-darkBorder'
+          }">
+            <span class="w-3.5 h-3.5 rounded-full border border-black/15" style="background-color:${p.wall.hex}"></span>
+            <span>${p.name}</span>
+          </button>
+        `;
+      }).join('');
+
+      const mood = PAINT_MATCHER_DATA.find((p) => p.id === state.paintMood) || PAINT_MATCHER_DATA[0];
+      document.getElementById('pm-wall').setAttribute('fill', mood.wall.hex);
+      document.getElementById('pm-trim-top').setAttribute('fill', mood.trim.hex);
+      document.getElementById('pm-trim-bot').setAttribute('fill', mood.trim.hex);
+      document.getElementById('pm-accent-art').setAttribute('fill', mood.accent.hex);
+      document.getElementById('pm-accent-pillow').setAttribute('fill', mood.accent.hex);
+      document.getElementById('pm-accent-pot').setAttribute('fill', mood.accent.hex);
+      document.getElementById('pm-wood-floor').setAttribute('fill', mood.wood.hex);
+      document.getElementById('pm-wood-table').setAttribute('fill', mood.wood.hex);
+
+      const swatches = [mood.wall, mood.trim, mood.accent, mood.wood];
+      document.getElementById('paint-swatches-row').innerHTML = swatches.map((sw) => `
+        <button type="button" onclick="copyText('${sw.hex}', 'Hex code ${sw.hex} copied!')" class="rounded-2xl border border-borderSoft dark:border-darkBorder bg-alabaster dark:bg-darkBg p-2.5 text-left hover:border-terracotta active:scale-95 transition">
+          <div class="w-full h-11 rounded-xl border border-black/10 mb-1.5" style="background-color:${sw.hex}"></div>
+          <p class="text-[10px] font-bold uppercase text-muted dark:text-darkMuted">${sw.role}</p>
+          <p class="text-xs font-bold truncate">${sw.name}</p>
+          <p class="text-[10px] font-mono text-muted dark:text-darkMuted">${sw.hex}</p>
+        </button>
+      `).join('');
+
+      document.getElementById('paint-advice-box').innerHTML = `<strong class="text-sage dark:text-emerald-300">✦ Designer Note:</strong> ${mood.advice}`;
+    }
+
+    /**
+     * =========================================================================
+     * 13. TAB 5: SAVED MOODBOARD
+     * =========================================================================
+     */
+    function setSavedFilter(mode) {
+      state.savedFilter = mode;
+      renderSavedTab();
+    }
+
+    function renderSavedTab() {
+      const allBtn = document.getElementById('saved-filter-all');
+      const triedBtn = document.getElementById('saved-filter-tried');
+      allBtn.className = `px-4 py-2 rounded-xl text-xs transition ${state.savedFilter === 'all' ? 'bg-surface dark:bg-terracotta font-bold shadow-sm' : 'text-muted dark:text-darkMuted font-semibold'}`;
+      triedBtn.className = `px-4 py-2 rounded-xl text-xs transition ${state.savedFilter === 'tried' ? 'bg-surface dark:bg-terracotta font-bold shadow-sm' : 'text-muted dark:text-darkMuted font-semibold'}`;
+
+      const savedItems = IDEAS_DATA.filter((i) => state.savedIds.includes(i.id));
+      const triedSavedCount = savedItems.filter((i) => state.triedIds.includes(i.id)).length;
+
+      const progCard = document.getElementById('saved-progress-card');
+      if (savedItems.length > 0) {
+        progCard.classList.remove('hidden');
+        const pct = Math.round((triedSavedCount / savedItems.length) * 100);
+        document.getElementById('saved-progress-text').textContent = `${triedSavedCount} of ${savedItems.length} tried (${pct}%)`;
+        document.getElementById('saved-progress-bar').style.width = `${pct}%`;
+      } else {
+        progCard.classList.add('hidden');
+      }
+
+      const displayList = state.savedFilter === 'tried'
+        ? savedItems.filter((i) => state.triedIds.includes(i.id))
+        : savedItems;
+
+      const grid = document.getElementById('saved-grid');
+      if (displayList.length === 0) {
+        grid.className = '';
+        grid.innerHTML = `
+          <div class="rounded-3xl bg-surface dark:bg-darkSurface border border-borderSoft dark:border-darkBorder p-10 text-center shadow-editorial">
+            <div class="w-14 h-14 mx-auto rounded-full bg-sand dark:bg-darkBorder text-terracotta flex items-center justify-center text-2xl mb-3">♡</div>
+            <h3 class="font-serif text-xl font-bold">${state.savedFilter === 'tried' ? 'No "Tried It" makeovers yet' : 'Your moodboard is empty'}</h3>
+            <p class="text-xs sm:text-sm text-muted dark:text-darkMuted mt-1.5 mb-5 max-w-sm mx-auto">
+              ${state.savedFilter === 'tried' ? 'Open any saved blueprint and tap "Tried It ✓" once you complete it.' : 'Tap the heart on any idea in Explore or take the 4-step Room Quiz to build your board.'}
+            </p>
+            <button type="button" onclick="switchTab('explore')" class="px-5 py-2.5 rounded-full bg-terracotta text-white text-xs font-bold shadow-sm">
+              Explore 24 Ideas
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.className = 'grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5';
+      grid.innerHTML = displayList.map((idea) => buildIdeaCard(idea, false)).join('');
+    }
+
+    /**
+     * =========================================================================
+     * 14. INITIALIZATION
+     * =========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      // Apply saved theme
+      applyTheme(loadStore(KEYS.theme, 'light'));
+
+      // Wire live search
+      const searchInput = document.getElementById('explore-search');
+      const clearBtn = document.getElementById('clear-search-btn');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.search);
+        renderIdeasFeed();
+      });
+
+      // Close modal on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeBlueprintModal();
+      });
+
+      // Initial render of all sections
+      updateSavedBadges();
+      renderExploreControls();
+      renderIdeasFeed();
+      renderBeforeAfter();
+      selectHotspotRoom('kitchen');
+      renderQuizStep();
+      switchToolSubTab('sprint');
+      renderSprintTool();
+      updateRoomCalculator();
+      renderPaintMatcher();
+      switchTab('explore');
+    });
+  </script>
+
+  <!-- PASTE ADSTERRA SOCIAL BAR SCRIPT HERE -->
+</body>
+</html>
